@@ -2,7 +2,7 @@
 *A network 42 project about writing your own HTTP server.*
 
 ## Project Requirements
-- The program must take a configuration file as argument, or use a default path.
+- The program must take a [configuration file](Config-file.md) as argument, or use a default path.
 - The server must never block and the client can be bounced properly if neccessary.
 - It must be non-blocking and use 1 poll() (or equavalent) for all the I/O ooperation between client and server. This includes listen.
 - poll() (or equivalent) must check read and write at the same time.

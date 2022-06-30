@@ -1,6 +1,6 @@
 # HTTP
 
-## An overview on how HTTP works
+## HTTP overview
 **Hypertext transfer protocol (HTTP)** is a protocol for fetching resources, such as HTML documents. HTTP is a client-server protocol, which communicates in a request-response messaging pattern. The messages send by the client, usually a web browser, are called requests and the messages sent by the server as an answer are called responses. 
 #### The Client
 The browser is always the one initiating the request. To display a web page, the browser sends a request to fetch the HTML document that represents this page. 
