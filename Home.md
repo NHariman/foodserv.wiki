@@ -12,7 +12,8 @@
 - You can use every macro and define like FD_SET, FD_CLR, FD_ISSET, FD_ZERO.
 - A request to your server should never hang forever.
 - Your server must be compatible with the web browser of your choice.
-- We will consider that NGINX is HTTP 1.1 compliant and may be used to compareheaders and answer behaviors.- Your HTTP response status codes must be accurate.
+- We will consider that NGINX is HTTP 1.1 compliant and may be used to compare headers and answer behaviors.
+- Your HTTP response status codes must be accurate.
 - You server must have default error pages if none are provided.
 - You can’t use fork for something else than CGI (like PHP, or Python, and so forth).
 - You must be able to serve a fully static website.
