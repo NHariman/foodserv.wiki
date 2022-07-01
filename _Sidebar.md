@@ -3,6 +3,7 @@
 
 **PROJECT**
 - [REQUIREMENTS](https://github.com/NHariman/foodserv/wiki/Rules)
+- [FUNCTIONS](https://github.com/NHariman/foodserv/wiki/Functions)
 
 **DOCUMENTATION**
 - [HTTP](https://github.com/NHariman/foodserv/wiki/HTTP)
