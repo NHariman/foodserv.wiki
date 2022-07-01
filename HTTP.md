@@ -42,20 +42,20 @@ When the TCP pipelining is activated, serveral requests can be went without wait
 ### Requests
 <img src="https://developer.mozilla.org/en-US/docs/Web/HTTP/Overview/http_request.png">
 A request consists of the following elements:
-- A HTTP method, which defines the operation the clients want to perform. 
+* A HTTP method, which defines the operation the clients want to perform. 
 <!-- (GET POST DELETE) : FURTHER EXPLANATION
 GET: fetch a resource, POST : HTML form etc-->
-- The path of the resource to fetch, which is the URL of the resource stripped away from elements that are obvious from the context.
-- The version of HTTP protocol.
-- Optional headers with additional information.
-- A body which contain the resource sent, this is for methods like POST.
+* The path of the resource to fetch, which is the URL of the resource stripped away from elements that are obvious from the context.
+* The version of HTTP protocol.
+* Optional headers with additional information.
+* A body which contain the resource sent, this is for methods like POST.
 
 ### Responses
 
-<img scr="https://developer.mozilla.org/en-US/docs/Web/HTTP/Overview/http_response.png">
+<img src="https://developer.mozilla.org/en-US/docs/Web/HTTP/Overview/http_response.png">
 Responses consist of the following elements:
-- The version of HTTP.
-- A status code, indicating if the request was successful or not and why.
-- A status message which is a short description of the status code.
-- HTTP headers, like for the requests.
-- A body containing the fetched resource (HTML page for example).
+* The version of HTTP.
+* A status code, indicating if the request was successful or not and why.
+* A status message which is a short description of the status code.
+* HTTP headers, like for the requests.
+* A body containing the fetched resource (HTML page for example).

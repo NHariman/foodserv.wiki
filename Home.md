@@ -40,4 +40,4 @@ In the configuration file you should be able to:
 
 Some configuration files must be provides and default basic files to test and demonstrate every feature works.
 
-Compre the behavior of the configuration file with Nginx's. 
+Compare the behavior of the configuration file with Nginx's. 
