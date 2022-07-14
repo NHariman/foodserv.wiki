@@ -1,5 +1,5 @@
-# WEBSERVER :surfing_woman:
-*A network 42 project about writing your own HTTP server.*
+# Webserver :surfing_woman:
+*A 42 network project about writing your own HTTP server.*
 
 ## How run the program
 
