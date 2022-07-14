@@ -1,0 +1,44 @@
+# Limits
+- Target URI: 8192 bytes (otherwise returns 414: URI Too Long)
+- Header fields: 8192 bytes (otherwise returns 431: Request Header Fields Too Large)
+
+# Request line
+- Format: begins with a method token, followed by a single space (SP), the request-target, another single space (SP), the protocol version, and ends with CRLF.
+- Line breaks: for robustness, the parser accepts both CRLF and just LF.
+- Error checking: requests not matching the grammar defined in RFC 7230 are not autocorrected and will return 400: Bad Request error.
+
+## Method
+- Accepted methods: GET, POST, DELETE
+- Returns 501: Not Implemented error if method passed is not one of these.
+
+## Request target
+- Server only accepts [origin-form](https://datatracker.ietf.org/doc/html/rfc7230#section-5.3.1) URIs.
+- If the target URI's path component is empty, the client MUST send "/" as the path within the origin-form of request-target. A Host header field is also sent. 
+- Percent-encoded octets are decoded only once to avoid misinterpretation. 
+    - This is done after a character triplet consisting of "%" followed by two hexadecimal digits is parsed. 
+    - Lower and uppercase hexadecimal digits are [treated the same](https://datatracker.ietf.org/doc/html/rfc3986#section-2.1) in the context of URIs, so the parser normalizes them to uppercase.
+
+## Protocol
+- Server only accepts HTTP/1.1
+- Returns 505: HTTP Version Not Supported otherwise.
+
+# Header fields
+- Format: each header field consists of a case-insensitive field name followed by a colon (":"), optional leading whitespace, the field value, optional trailing whitespace, and ends with CRLF.
+- Parsing: request parser reads fields until an empty line is encountered, then validates header fields, and finally it determines if a message body is expected.
+- Reoccurring header names are not allowed unless comma-separated list values are allowed for that header (e.g. [Accept-Language](https://www.rfc-editor.org/rfc/rfc7231#section-5.3.5)) or if it is a known exception (Set-Cookie).
+- Error checking: if encountered, returns 400: Bad Request
+    - No whitespace is allowed between the header field-name and colon.
+    - Line folding (multi-line values indicated by beginning space or horizontal tab) is not allowed except within the [message/http media type](https://datatracker.ietf.org/doc/html/rfc7230#section-8.3.1).
+
+## Host
+- Error checking: missing/multiple Host header fields or with invalid field-value returns 400: Bad Request.
+
+## Transfer-Encoding
+- Error checking: if any of the below is encountered, the server returns 400: Bad Request status code and then closes the connection.
+    - If this field is present: if the chunked transfer coding is not the final encoding;
+    - If absent: multiple Content-Length header fields having differing field-values OR a single Content-Length header field having an invalid value.
+- A sender MUST NOT send a Content-Length header field in any message that contains a Transfer-Encoding header field.
+
+# Message body
+- Read as a stream until an amount of octets equal to the message body length is read or the connection is closed.
+- Line breaks: if terminating the request message body with a line-ending is desired, then the user agent MUST count the terminating CRLF octets as part of the message body length.
