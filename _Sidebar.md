@@ -1,13 +1,15 @@
 **WEBSERV WIKI**
-- [HOME](https://github.com/NHariman/foodserv/wiki)
+- [Home](https://github.com/NHariman/foodserv/wiki)
 
 **PROJECT**
-- [REQUIREMENTS](https://github.com/NHariman/foodserv/wiki/Rules)
-- [FUNCTIONS](https://github.com/NHariman/foodserv/wiki/Functions)
+- [Requirements](https://github.com/NHariman/foodserv/wiki/Rules)
+- [Functions](https://github.com/NHariman/foodserv/wiki/Functions)
 
 **DOCUMENTATION**
 - [HTTP](https://github.com/NHariman/foodserv/wiki/HTTP)
-- [CONFIG FILE](https://github.com/NHariman/foodserv/wiki/Config-file)
+- [Config File](https://github.com/NHariman/foodserv/wiki/Config-file)
+- [Request Header Specifications](https://github.com/NHariman/foodserv/wiki/Request)
+- [Request Parser Documentation](https://github.com/NHariman/foodserv/wiki/Request-Parser-Documentation)
 
 **RESOURCES**
-- [LINKS](https://github.com/NHariman/foodserv/wiki/Resources)
+- [Links](https://github.com/NHariman/foodserv/wiki/Resources)
