@@ -2,7 +2,7 @@
 
 After loading in the nginx-esque configuration file, the data is parsed, tokenized and validated via the various subclasses. Each subclass has their own available public methods for use. Below is a short summary of the available getters per class. For full explanation on how a basic configuration file works see [config file](https://github.com/NHariman/foodserv/wiki/Config-file)
 
-All classes are entirely written in coplien form in order for easy copying into other variables.
+All classes are entirely written in coplien form in order for easy copying into other variables and default constructors are available for easy copying.
 
 ## NginxConfig
 
