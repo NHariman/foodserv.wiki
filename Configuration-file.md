@@ -5,7 +5,7 @@ Because our server is based on nginx config files, we use the nginx command to c
 To do that, nginx must be installed on the system and then one can do:
 `nginx -c {Path_to_config_file_starting_from_root} -t`
 
-## Server Block
+## Server Context
 Each config file MUST contain server blocks inside the http block. Server blocks outside the http block will be ignored.
 The block contains the server configuration files for a server block for a website.
 
@@ -15,9 +15,9 @@ The block contains the server configuration files for a server block for a websi
 - server_name (default: localhost), allows multiple domains to be served from a single IP address. Ideally, it should be created per domain or site. based on the request header it receives, the server decides which domain to serve.
 - root (default: /var/www/html)
 - index (default: index.html)
-- Location Blocks
+- Location Context
 
-## Location Block
+## Location Context
 A Location block covers requests for specific files and folders. It also allows NGINX to respond to requests for resources within the server.
 The locations are literal string matches.
 
@@ -50,14 +50,9 @@ allowed_methods GET POST DELETE ;
  ```
                 location / {
                        autoindex on;
-                       # First attempt to serve request as file, then
-                       # as directory, then fall back to displaying a 404.
-                       try_files $uri $uri/ =404;
                }
               location /test/ {
                        autoindex on;
-                       # First attempt to serve request as file, then
-                       # as directory, then fall back to displaying a 404.
                }
 
                location /cgi-bin {
