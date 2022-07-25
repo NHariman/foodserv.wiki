@@ -65,10 +65,8 @@ Within each server different location contexts can be defined. These are then st
 		std::string				_fastcgi_pass;
 		AllowedMethods				_allowed_methods;
 		ReturnDir				_return_dir;
-```
-with `t_flags_location`
 
-```
+// t_flags_location
 	bool	uri;
 	bool	autoindex;
 	bool	root;
