@@ -8,4 +8,4 @@ Michelle Jiam - [LinkedIn](https://www.linkedin.com/in/mljiam/) / [Github](https
 
 Sanne Albreghs - [LinkedIn](https://www.linkedin.com/in/sanne-albreghs-ba09141a3/) / [Github](https://github.com/salbregh)
 
-Niks Hariman - [LinkedIn](https://www.linkedin.com/in/niks-hariman-msc-aaa74b152/) [Github](https://github.com/nhariman)
+Niks Hariman - [LinkedIn](https://www.linkedin.com/in/niks-hariman-msc-aaa74b152/) / [Github](https://github.com/nhariman)
