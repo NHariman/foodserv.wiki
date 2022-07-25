@@ -7,7 +7,8 @@
 
 **DOCUMENTATION**
 - [HTTP](https://github.com/NHariman/foodserv/wiki/HTTP)
-- [Config File](https://github.com/NHariman/foodserv/wiki/Config-file)
+- [Configuration File](https://github.com/NHariman/foodserv/wiki/Config-file)
+- [Configuration file data getters](https://github.com/NHariman/foodserv/wiki/Configuration-file-data-getters)
 - [Request Header Specifications](https://github.com/NHariman/foodserv/wiki/Request-Header)
 - [Request Parser Documentation](https://github.com/NHariman/foodserv/wiki/Request-Parser-Documentation)
 
