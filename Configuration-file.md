@@ -1,15 +1,13 @@
-# The Configuration File
-
-## When is something a valid nginx config file
+# When is something a valid nginx config file
 Because our server is based on nginx config files, we use the nginx command to check if a config file is valid or not.
 To do that, nginx must be installed on the system and then one can do:
 `nginx -c {Path_to_config_file_starting_from_root} -t`
 
-## Server Context
+# Server Context
 Each config file MUST contain server blocks inside the http block. Server blocks outside the http block will be ignored.
 The block contains the server configuration files for a server block for a website.
 
-### Contains:
+## Contains:
 - listen (default: 80), tells NGINX the hostname/IP and the TCP port where it should listen for HTTP connections
     - if multiple listens to the same port occur the file will fail
 - server_name (default: localhost), allows multiple domains to be served from a single IP address. Ideally, it should be created per domain or site. based on the request header it receives, the server decides which domain to serve.
@@ -17,13 +15,13 @@ The block contains the server configuration files for a server block for a websi
 - index (default: index.html)
 - Location Context
 
-## Location Context
+# Location Context
 A Location block covers requests for specific files and folders. It also allows NGINX to respond to requests for resources within the server.
 The locations are literal string matches.
 
 Multiple location blocks can be found inside a server block. However, in the event of duplicate uri names, an error is thrown.
 
-### Contains
+## Contains
 - uri, literal string before the {} part [(more info here)](https://www.plesk.com/blog/various/nginx-configuration-guide/), unlike nginx which accepts uri's without the leading slash, this webserv project _requires_ the loading slash before a uri definition.
 example:
 ```
