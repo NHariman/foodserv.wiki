@@ -5,6 +5,7 @@ This wiki page will briefly explain what each method does, what a request exampl
 - [GET](https://github.com/NHariman/foodserv/wiki/HTTP-Requests:-GET-POST-DELETE#http-get-request-method)
 - [POST](https://github.com/NHariman/foodserv/wiki/HTTP-Requests:-GET-POST-DELETE#http-post-request-method)
 - [DELETE](https://github.com/NHariman/foodserv/wiki/HTTP-Requests:-GET-POST-DELETE#http-delete-request-method)
+- [curl requests](https://github.com/NHariman/foodserv/wiki/HTTP-Requests:-GET-POST-DELETE#using-curl-to-send-requests)
 
 ## HTTP GET Request Method
 The GET method is a means for requesting data from the server, it can only fetch data and cannot send data in the body of the message.
@@ -147,7 +148,7 @@ Content-Type: application/json
 ## Using Curl to send requests
 Because this is a localhost website project, sending request through `curl` is the easiest way to interact with the server. Here are a few examples of how to use curl for the various methods mentioned:
 
-### GET
+### curl -X GET
 GET has a couple of different ways to request things from the server
 
 #### GET JSON
@@ -170,7 +171,7 @@ curl https://reqbin.com/echo/get/xml
    -H "Accept: application/xml" 
 ```
 
-### POST
+### curl -X POST
 Post has a few different types due to the request having a body. All will have an example listed here.
 
 #### curl POST body example
@@ -212,7 +213,7 @@ curl -X POST https://reqbin.com/echo/post/json
    -d '{"login":"my_login","password":"my_password"}'
 ```
 
-**DELETE**
+### curl -X DELETE
 To make a DELETE request using Curl, you need to use the -X DELETE command-line option followed by the target URL. To pass additional headers to the HTTP server, use the -H command-line option. The "Accept: application/json" header tells the server that the client expects JSON data in response. In this Curl DELETE example, we send a request to the ReqBin echo URL.
 ```
 curl -X DELETE http://reqbin.com/sample/delete/json?id=1
@@ -232,6 +233,7 @@ curl -X DELETE http://reqbin.com/sample/delete/json?id=1
 [HTTP DELETE request example using curl](https://reqbin.com/req/cvy4trgb/delete-request-example)
 
 **curl examples**
+
 [GET request](https://reqbin.com/req/c-1n4ljxb9/curl-get-request-example)
 
 [GET JSON](https://reqbin.com/req/c-vdhoummp/curl-get-json-example)
