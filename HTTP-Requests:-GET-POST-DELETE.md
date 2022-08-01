@@ -144,6 +144,80 @@ Content-Type: application/json
 
 *Please Note!* A successful response MUST be 200 (OK) if the server response includes a message body, 202 (Accepted) if the DELETE action has not yet been performed, or 204 (No content) if the DELETE action has been completed but the response does not have a message body.
 
+## Using Curl to send requests
+Because this is a localhost website project, sending request through `curl` is the easiest way to interact with the server. Here are a few examples of how to use curl for the various methods mentioned:
+
+### GET
+GET has a couple of different ways to request things from the server
+
+#### GET JSON
+To get JSON with Curl, you need to make an HTTP GET request and provide the Accept: application/json request header. The application/json request header is passed to the server with the curl -H command-line option and tells the server that the client is expecting JSON in response. If you do not provide an Accept request header, the server may respond with a different MIME type than JSON. The server specifies the returned data type with the Content-Type response header. In this Curl GET JSON example, we send an HTTP GET request to download the JSON from the ReqBin echo URL.
+```
+curl https://reqbin.com/echo/get/json
+   -H "Accept: application/json" 
+```
+
+#### GET request
+To make a GET request using Curl, run the curl command followed by the target URL. Curl automatically selects the HTTP GET request method unless you use the -X, --request, or -d command-line option. In this Curl GET example, we send Curl requests to the ReqBin echo URL. The target URL is passed as the first command-line option. No additional Curl parameters are passed since in this Curl GET example, and we don't want to send additional HTTP headers to the server. 
+```
+curl https://reqbin.com/echo
+```
+
+#### GET XML
+An example of a Curl command to get XML data from the API endpoint. The Accept: application/xml request header tells the server that the Curl client expects an XML response. The Content-Type: application/xml response header informs the Curl that the server returned XML in the body of the server response. In this Curl GET XML example, we send a request to the ReqBin echo URL. 
+```
+curl https://reqbin.com/echo/get/xml
+   -H "Accept: application/xml" 
+```
+
+### POST
+Post has a few different types due to the request having a body. All will have an example listed here.
+
+#### curl POST body example
+To post data in the body of a request message using Curl, you need to pass the data to Curl using the -d or --data command line switch. The Content-Type header indicates the data type in the body of the request message. This header is required by the server to correctly interpret and process the data in the body of the POST message. For example, if you send JSON to the server, you must specify the data type in the body using the Content-Type: application/json header. 
+```
+curl -X POST https://reqbin.com/echo/post/json 
+   -H "Content-Type: application/json"
+   -d '{"productId": 123456, "quantity": 100}'  
+```
+
+#### curl POST File example
+To post a file with Curl, use the -d or -F command-line options and start the data with the @ symbol followed by the file name. To send multiple files, repeat the -F option several times. Curl will automatically provide the Content-Type header based on the file extension, but you can indicate a custom Content-Type header using the -H command-line option. The file will be sent using the HTTP POST method. You can specify a different HTTP method using the -X command line parameter.
+```
+curl -d @data.json https://reqbin.com/echo/post/json
+```
+
+#### curl POST form example
+To post form data with Curl, you can use one of two command-line parameters: -F (--form) or -d (--data). The -F command-line parameter sends form data with the multipart/form-data content type, and the -d command-line parameter sends form data with the application/x-www-form-urlencoded content type. In this Curl POST Form example, we are sending a form to the ReqBin echo URL.
+```
+curl -X POST https://reqbin.com/echo/post/form
+   -H "Content-Type: application/x-www-form-urlencoded" 
+   -d "param1=value1&param2=value2" 
+```
+
+#### curl POST XML example
+To post XML using Curl, you need to pass XML data to Curl with the -d command line parameter and specify the data type in the body of the POST request message using the -H Content-Type: application/xml command line parameter. In this Curl POST XML example, we also pass the Accept: application/xml request header to tell the server that the Curl client expects XML from the server.
+```
+curl -X POST https://reqbin.com/echo/post/xml
+   -H "Content-Type: application/xml"
+   -H "Accept: application/xml"
+   -d "<Request><Login>my_login</Login><Password>my_password</Password></Request>"
+```
+
+#### curl POST JSON example
+To post JSON data using Curl, you need to set the Content-Type of your request to application/json and pass the JSON data with the -d command line parameter. The JSON content type is set using the -H "Content-Type: application/json" command line parameter. JSON data is passed as a string. Double quotes in JSON must be escaped with the backslash "\" on Windows computers. In this Curl POST JSON example, we send JSON to the ReqBin echo URL. 
+```
+curl -X POST https://reqbin.com/echo/post/json
+   -H 'Content-Type: application/json'
+   -d '{"login":"my_login","password":"my_password"}'
+```
+
+**DELETE**
+To make a DELETE request using Curl, you need to use the -X DELETE command-line option followed by the target URL. To pass additional headers to the HTTP server, use the -H command-line option. The "Accept: application/json" header tells the server that the client expects JSON data in response. In this Curl DELETE example, we send a request to the ReqBin echo URL.
+```
+curl -X DELETE http://reqbin.com/sample/delete/json?id=1
+     -H "Accept: application/json"
+```
 # Additional Info
 [the HTTP GET request method](https://reqbin.com/Article/HttpGet)
 
@@ -156,3 +230,20 @@ Content-Type: application/json
 [the HTTP DELETE request method](https://reqbin.com/Article/HttpDelete)
 
 [HTTP DELETE request example using curl](https://reqbin.com/req/cvy4trgb/delete-request-example)
+
+**curl examples**
+[GET request](https://reqbin.com/req/c-1n4ljxb9/curl-get-request-example)
+
+[GET JSON](https://reqbin.com/req/c-vdhoummp/curl-get-json-example)
+
+[GET XML](https://reqbin.com/req/c-eanbjsr1/curl-get-xml-example)
+
+[POST JSON](https://reqbin.com/req/c-dwjszac0/curl-post-json-example)
+
+[POST File](https://reqbin.com/req/c-dot4w5a2/curl-post-file)
+
+[POST Form](https://reqbin.com/req/c-sma2qrvp/curl-post-form-example)
+
+[POST XML](https://reqbin.com/req/c-yzrfjhug/curl-post-xml-example)
+
+[DELETE](https://reqbin.com/req/c-1dw4uds4/curl-delete-request-example)
