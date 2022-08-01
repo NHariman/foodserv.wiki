@@ -15,6 +15,7 @@ GET is used to request a resource from the server. It cannot *change* any data o
 - authorisation (authorisation header)
 - cookies (cookie header)
 - additional details about the request (custom headers)
+
 By default a browser sends the following headers on every request:
 - Accept
 - Accept-Encoding
