@@ -12,5 +12,8 @@
 - [Request Header Specifications](https://github.com/NHariman/foodserv/wiki/Request-Header)
 - [Request Parser Documentation](https://github.com/NHariman/foodserv/wiki/Request-Parser-Documentation)
 
+**ADDITIONAL INFORMATION**
+- [HTTP Methods, GET, POST, DELETE](https://github.com/NHariman/foodserv/wiki/HTTP-Requests:-GET-POST-DELETE)
+
 **RESOURCES**
 - [Links](https://github.com/NHariman/foodserv/wiki/Resources)
