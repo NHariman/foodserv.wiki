@@ -2,9 +2,9 @@ In order to interact with the server, specific methods may be used. In webserver
 This wiki page will briefly explain what each method does, what a request example of this method may look like and how it is handled by the server.
 
 ### Index
-- (GET)[https://github.com/NHariman/foodserv/wiki/HTTP-Requests:-GET-POST-DELETE#http-get-request-method]
-- (POST)[https://github.com/NHariman/foodserv/wiki/HTTP-Requests:-GET-POST-DELETE#http-post-request-method]
-- (DELETE)[https://github.com/NHariman/foodserv/wiki/HTTP-Requests:-GET-POST-DELETE#http-delete-request-method]
+- [GET](https://github.com/NHariman/foodserv/wiki/HTTP-Requests:-GET-POST-DELETE#http-get-request-method)
+- [POST](https://github.com/NHariman/foodserv/wiki/HTTP-Requests:-GET-POST-DELETE#http-post-request-method)
+- [DELETE](https://github.com/NHariman/foodserv/wiki/HTTP-Requests:-GET-POST-DELETE#http-delete-request-method)
 
 ## HTTP GET Request Method
 The GET method is a means for requesting data from the server, it can only fetch data and cannot send data in the body of the message.
@@ -144,9 +144,14 @@ Content-Type: application/json
 *Please Note!* A successful response MUST be 200 (OK) if the server response includes a message body, 202 (Accepted) if the DELETE action has not yet been performed, or 204 (No content) if the DELETE action has been completed but the response does not have a message body.
 
 # Additional Info
-(the HTTP GET request method)[https://reqbin.com/Article/HttpGet]
-(HTTP GET request example using curl)[https://reqbin.com/req/nfilsyk5/get-request-example]
-(the HTTP POST request method)[https://reqbin.com/Article/HttpPost]
-(HTTP POST request example using curl)[https://reqbin.com/req/zvtstmpb/post-request-example]
-(the HTTP DELETE request method)[https://reqbin.com/Article/HttpDelete]
-(HTTP DELETE request example using curl)[https://reqbin.com/req/cvy4trgb/delete-request-example]
+[the HTTP GET request method](https://reqbin.com/Article/HttpGet)
+
+[HTTP GET request example using curl](https://reqbin.com/req/nfilsyk5/get-request-example)
+
+[the HTTP POST request method](https://reqbin.com/Article/HttpPost)
+
+[HTTP POST request example using curl](https://reqbin.com/req/zvtstmpb/post-request-example)
+
+[the HTTP DELETE request method](https://reqbin.com/Article/HttpDelete)
+
+[HTTP DELETE request example using curl](https://reqbin.com/req/cvy4trgb/delete-request-example)
