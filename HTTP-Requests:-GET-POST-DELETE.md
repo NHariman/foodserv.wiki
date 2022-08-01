@@ -2,7 +2,9 @@ In order to interact with the server, specific methods may be used. In webserver
 This wiki page will briefly explain what each method does, what a request example of this method may look like and how it is handled by the server.
 
 ### Index
-TBA
+- (GET)[https://github.com/NHariman/foodserv/wiki/HTTP-Requests:-GET-POST-DELETE#http-get-request-method]
+- (POST)[https://github.com/NHariman/foodserv/wiki/HTTP-Requests:-GET-POST-DELETE#http-post-request-method]
+- (DELETE)[https://github.com/NHariman/foodserv/wiki/HTTP-Requests:-GET-POST-DELETE#http-delete-request-method]
 
 ## HTTP GET Request Method
 The GET method is a means for requesting data from the server, it can only fetch data and cannot send data in the body of the message.
