@@ -13,6 +13,7 @@
 - [Request Parser Documentation](https://github.com/NHariman/foodserv/wiki/Request-Parser-Documentation)
 
 **ADDITIONAL INFORMATION**
+- [Response Header components](https://github.com/NHariman/foodserv/wiki/Response-Header-Components)
 - [HTTP Methods, GET, POST, DELETE](https://github.com/NHariman/foodserv/wiki/HTTP-Requests:-GET-POST-DELETE)
 
 **RESOURCES**
