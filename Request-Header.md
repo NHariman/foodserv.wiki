@@ -37,19 +37,22 @@
 - Not handled at all by our webserver. Throws 415: Unsupported Media Type if defined in request header.
 
 ## Expect
-- Only `100-continue` is accepted.
+- Only `100-continue` is accepted. Else returns 417: Expectation Failed.
 
 ## Host
 - Error checking: missing/multiple Host header fields or with invalid field-value returns 400: Bad Request.
 
-## Transfer-Encoding/Content-Length
-- Error checking: if any of the below is encountered, the server returns 400: Bad Request status code and then closes the connection.
-    - If Transfer-Encoding is defined & if the chunked transfer coding is not the final encoding;
-    - If Transfer-Encoding is **not** defined & the following is defined:
-        - multiple `Content-Length` header fields having differing field-values OR
-        - a single `Content-Length` header field having an invalid value.
+## Content-Length
 - A sender MUST NOT send a Content-Length header field in any message that contains a Transfer-Encoding header field.
-- Only `chunked` Transfer-Encoding is accepted.
+- Error checking: the following cases return 400: Bad Request and close the connection
+    - multiple `Content-Length` header fields having differing field-values
+    - a single `Content-Length` header field having an invalid value.
+- Multiple Content-Length header fields with same field-values OR single Content-Length header with multiple identical values is rejected as invalid.
+- Content-Length is only accepted with POST method. GET and DELETE have no defined payload semantics, so our webserver rejects it.
+
+## Transfer-Encoding
+- Error checking: if the chunked transfer coding is not the final encoding, the server returns 400: Bad Request status code and then closes the connection.
+- Only `chunked` Transfer-Encoding is accepted. Else returns 501: Not Implemented.
 
 # Message body
 - Read as a stream until an amount of octets equal to the message body length is read or the connection is closed.
