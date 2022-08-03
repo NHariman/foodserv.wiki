@@ -1,19 +1,10 @@
-# RequestParser class
-- Use: parse request header into its individual components (request method, request target, HTTP version, header fields, message body).
-- Inherits from StateParser superclass.
-- Can throw: 400 (Bad Request).
+# Request class
+- Takes request, calls parser on it, and keeps track of components (request method, request target, HTTP version, header fields, message body) as well as bytes read.
 
 ### Public methods
-`RequestParser(char const* buffer)`
+`Request(char const* buffer)`
 - C-string constructor
-- **Takes**: the request header as a char array and parses it.
-- Calls on parent class `StateParser::ParseString()`.
-
-`size_t Parse(char const* buffer)`
-- Alternative to c-string constructor.
-- **Takes**: request header as a char array and parses it.
-- **Returns**: number of bytes read.
-- Calls on parent class `StateParser::ParseString()`.
+- **Takes**: the request as a char array and calls `RequestParser::Parse()` on it.
 
 `string GetMethod() const`
 - **Returns**: parsed request method.
@@ -40,15 +31,33 @@
 ### Example usage
 ```c
 try {
-    // c-string constructor option
-    RequestParser parser1("GET /hello.txt HTTP/1.1\r\nHost: www.example.com\r\n\r\n");
-    std::cout << parser1.GetTarget() << std::endl; // outputs "/hello.txt"
-    std::cout << parser1.GetField("host") << std::endl; // outputs "www.example.com"
+    // c-string constructor
+    Request request("GET /hello.txt HTTP/1.1\r\nHost: www.example.com\r\n\r\n");
 
-    // alternative to c-string constructor
-    RequestParser parser2;
-    parser2.Parse("GET /world.txt HTTP/1.1\nHost: www.example.net\n\r\n");
-    std::cout << parser2.GetField("Host") << std::endl; // outputs "www.example.net"
+    std::cout << request.GetTarget() << std::endl; // outputs "/hello.txt"
+    std::cout << request.GetField("host") << std::endl; // outputs "www.example.com"
+}
+```
+
+
+# RequestParser class
+- Use: parse request header.
+- Inherits from StateParser superclass.
+- Can throw: 400 (Bad Request).
+
+### Public methods
+`size_t Parse(Request& request, char const* buffer)`
+- **Takes**: reference to Request object (to fill) and request as a char array for parsing.
+- **Returns**: number of bytes read.
+- Calls on parent class `StateParser::ParseString()`.
+
+### Example usage
+```c
+Request request;
+RequestParser parser;
+
+parser.Parse(request, "GET /world.txt HTTP/1.1\nHost: www.example.net\n\r\n");
+std::cout << parser.GetField("Host") << std::endl; // outputs "www.example.net"
 }
 ```
 
@@ -116,6 +125,7 @@ try {
 ```c
 // string constructor
 URI	uri("www.example.com");
+
 std::cout << uri.GetHost() << std::endl; // outputs "www.example.com"
 uri.SetPath("/hello.txt");
 std::cout << uri.GetPath() << std::endl; // outputs "/hello.txt"
@@ -123,6 +133,7 @@ std::cout << uri.Get() << std::endl; // outputs "www.example.com/hello.txt"
 
 // overloaded string assignment operator
 uri = "/world.txt";
+
 std::cout << uri.GetHost() << std::endl; // outputs nothing because assignment operator clears attributes
 std::cout << uri.GetPath() << std::endl; // outputs "/world.txt"
 ```
