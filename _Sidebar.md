@@ -13,3 +13,8 @@
 
 **RESOURCES**
 - [Links](https://github.com/NHariman/foodserv/wiki/Resources)
+./src/request/exception.hpp:37:7: error: exception specification of overriding function is more lax than base version
+class BadRequestException : public exception {
+      ^
+/Applications/Xcode.app/Contents/Developer/Platforms/MacOSX.platform/Developer/SDKs/MacOSX.sdk/usr/include/c++/v1/exception:103:13: note: overridden virtual function is here
+    virtual ~exception() _NOEXCEPT;
