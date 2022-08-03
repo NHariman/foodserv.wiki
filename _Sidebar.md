@@ -10,7 +10,7 @@
 - [Configuration File](https://github.com/NHariman/foodserv/wiki/Configuration-file)
 - [Configuration file data getters](https://github.com/NHariman/foodserv/wiki/Configuration-file-data-getters)
 - [Request Header Specifications](https://github.com/NHariman/foodserv/wiki/Request-Header)
-- [Request Parser Documentation](https://github.com/NHariman/foodserv/wiki/Request-Parser-Documentation)
+- [Request Parsing Documentation](https://github.com/NHariman/foodserv/wiki/Request-Parsing-Documentation)
 
 **ADDITIONAL INFORMATION**
 - [Response Header components](https://github.com/NHariman/foodserv/wiki/Response-Header-Components)
