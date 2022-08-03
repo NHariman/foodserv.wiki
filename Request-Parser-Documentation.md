@@ -30,13 +30,11 @@
 
 ### Example usage
 ```c
-try {
-    // c-string constructor
-    Request request("GET /hello.txt HTTP/1.1\r\nHost: www.example.com\r\n\r\n");
+// c-string constructor
+Request request("GET /hello.txt HTTP/1.1\r\nHost: www.example.com\r\n\r\n");
 
-    std::cout << request.GetTarget() << std::endl; // outputs "/hello.txt"
-    std::cout << request.GetField("host") << std::endl; // outputs "www.example.com"
-}
+std::cout << request.GetTarget() << std::endl; // outputs "/hello.txt"
+std::cout << request.GetField("host") << std::endl; // outputs "www.example.com"
 ```
 
 
