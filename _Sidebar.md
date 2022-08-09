@@ -17,7 +17,7 @@
 - [HTTP Methods, GET, POST, DELETE](https://github.com/NHariman/foodserv/wiki/HTTP-Requests:-GET-POST-DELETE)
 
 **RFC highlights**
-- [RFC 7230 - Message Syntax and Routing](https://github.com/NHariman/foodserv/wiki/RFC-7230)
+- [RFC 7230 - Message Syntax and Routing](https://github.com/NHariman/foodserv/wiki/RFC-7230-Highlights)
 
 **RESOURCES**
 - [Links](https://github.com/NHariman/foodserv/wiki/Resources)
