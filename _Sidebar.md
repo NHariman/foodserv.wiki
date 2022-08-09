@@ -16,5 +16,8 @@
 - [Response Header components](https://github.com/NHariman/foodserv/wiki/Response-Header-Components)
 - [HTTP Methods, GET, POST, DELETE](https://github.com/NHariman/foodserv/wiki/HTTP-Requests:-GET-POST-DELETE)
 
+**RFC highlights**
+- [RFC 7230 - Message Syntax and Routing](https://github.com/NHariman/foodserv/wiki/RFC-7230)
+
 **RESOURCES**
 - [Links](https://github.com/NHariman/foodserv/wiki/Resources)
