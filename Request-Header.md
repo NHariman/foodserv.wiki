@@ -49,6 +49,7 @@
     - a single `Content-Length` header field having an invalid value.
 - Multiple Content-Length header fields with same field-values OR single Content-Length header with multiple identical values is rejected as invalid.
 - Content-Length is only accepted with POST method. GET and DELETE have no defined payload semantics, so our webserver rejects it.
+- As allowed by RFC 7230 Section 3.3.3, our webserver requires Content-Length header if a message body is present, otherwise it returns 411: Length Required.
 
 ## Transfer-Encoding
 - Error checking: if the chunked transfer coding is not the final encoding, the server returns 400: Bad Request status code and then closes the connection.
