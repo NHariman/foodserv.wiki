@@ -268,3 +268,20 @@ Source: [Section 3.3.2](https://datatracker.ietf.org/doc/html/rfc7230#section-3.
 
 Source: [Section 4.1.2](https://datatracker.ietf.org/doc/html/rfc7230#section-4.1.2)
 <br/><br/>
+
+
+# Connection Management
+
+### Persistence:
+> HTTP/1.1 defaults to the use of "persistent connections", allowing multiple requests and responses to be carried over a single connection.  The "close" connection option is used to signal that a connection will not persist after the current request/response.  
+
+> In order to remain persistent, all messages on a connection need to have a self-defined message length (i.e., one not defined by closure of the connection), as described in Section 3.3.  A server MUST read the entire request message body or close the connection after sending its response, since otherwise the remaining data on a persistent connection would be misinterpreted as the next request.  
+
+Source: [Section 6.3](https://datatracker.ietf.org/doc/html/rfc7230#section-6.3)
+<br/><br/>
+
+### Pipelining:
+> A client that supports persistent connections MAY "pipeline" its requests (i.e., send multiple requests without waiting for each response).  A server MAY process a sequence of pipelined requests in parallel if they all have safe methods (**GET is only one our server accepts** - Section 4.2.1 of [RFC7231]), but it MUST send the corresponding responses in the same order that the requests were received.  
+
+Source: [Section 6.3.2](https://datatracker.ietf.org/doc/html/rfc7230#section-6.3.2)
+<br/><br/>
