@@ -143,16 +143,18 @@ Source: [Section 3.2.5](https://datatracker.ietf.org/doc/html/rfc7230#section-3.
 Source: [Section 3.2.2](https://datatracker.ietf.org/doc/html/rfc7230#section-3.2.2)
 <br/><br/>
 
+### Content-Length:
+> A sender MUST NOT send a Content-Length header field in any message that contains a Transfer-Encoding header field.
+
+> For messages that do not include a payload body, the Content-Length indicates the size of the selected representation (Section 3 of [RFC7231]).
+
+Source: [Section 3.3.2](https://datatracker.ietf.org/doc/html/rfc7230#section-3.3.2)
+<br/><br/>
+
 ### Content-Length not reached:
 > If the final response to the last request on a connection has been completely received and there remains additional data to read, a user agent MAY discard the remaining data or attempt to determine if that data belongs as part of the prior response body, which might be the case if the prior message's Content-Length value is incorrect.  A client MUST NOT process, cache, or forward such extra data as a separate response, since such behavior would be vulnerable to cache poisoning.
 
 Source: [Section 3.3.3](https://datatracker.ietf.org/doc/html/rfc7230#section-3.3.3)
-<br/><br/>
-
-### Content-Length:
-> A sender MUST NOT send a Content-Length header field in any message that contains a Transfer-Encoding header field.
-
-Source: [Section 3.3.2](https://datatracker.ietf.org/doc/html/rfc7230#section-3.3.2)
 <br/><br/>
 
 
