@@ -40,7 +40,7 @@ Example request message for sending the result of a form:
 	Content-Type: application/x-www-form-urlencoded
 
 	name=Joe%20User&request=Send%20me%20one%20of%20your%20catalogue
-
+<br/><br/>
 
 ### Field order:
 >  it is good practice to send header fields that contain control data first, such as Host on requests and Date on responses, so that implementations can decide when not to handle a message as early as possible.  
@@ -65,30 +65,6 @@ Source: [Section 3](https://www.rfc-editor.org/rfc/rfc7230#section-3)
 Source: [Section 3.2.4](https://datatracker.ietf.org/doc/html/rfc7230#section-3.2.4)
 <br/><br/>
 
-### Chunked message decoding:
->  A process for decoding the chunked transfer coding can be represented in pseudo-code as:
-
-	length := 0
-	read chunk-size, chunk-ext (if any), and CRLF
-	while (chunk-size > 0) {
-	  read chunk-data and CRLF
-	  append chunk-data to decoded-body
-	  length := length + chunk-size
-	  read chunk-size, chunk-ext (if any), and CRLF
-	}
-	read trailer field
-	while (trailer field is not empty) {
-	  if (trailer field is allowed to be sent in a trailer) {
-		  append trailer field to existing header fields
-	  }
-	  read trailer-field
-	}
-	Content-Length := length
-	Remove "chunked" from Transfer-Encoding
-	Remove Trailer from existing header fields.  
-
-Source: [Section 4.1.3](https://datatracker.ietf.org/doc/html/rfc7230#section-4.1.3)
-<br/><br/>
 
 ## Formatting
 
@@ -177,6 +153,44 @@ Source: [Section 3.3.3](https://datatracker.ietf.org/doc/html/rfc7230#section-3.
 > A sender MUST NOT send a Content-Length header field in any message that contains a Transfer-Encoding header field.
 
 Source: [Section 3.3.2](https://datatracker.ietf.org/doc/html/rfc7230#section-3.3.2)
+<br/><br/>
+
+
+## Chunked message
+
+### Chunked message decoding:
+>  A process for decoding the chunked transfer coding can be represented in pseudo-code as:
+
+	length := 0
+	read chunk-size, chunk-ext (if any), and CRLF
+	while (chunk-size > 0) {
+	  read chunk-data and CRLF
+	  append chunk-data to decoded-body
+	  length := length + chunk-size
+	  read chunk-size, chunk-ext (if any), and CRLF
+	}
+	read trailer field
+	while (trailer field is not empty) {
+	  if (trailer field is allowed to be sent in a trailer) {
+		  append trailer field to existing header fields
+	  }
+	  read trailer-field
+	}
+	Content-Length := length
+	Remove "chunked" from Transfer-Encoding
+	Remove Trailer from existing header fields.  
+
+Source: [Section 4.1.3](https://datatracker.ietf.org/doc/html/rfc7230#section-4.1.3)
+<br/><br/>
+
+### Chunked trailers:
+>  The trailer fields are identical to header fields, except they are sent in a chunked trailer instead of the message's header section.  
+
+> A sender MUST NOT generate a trailer that contains a field  necessary for message framing, routing, request modifiers,  authentication, response control data , or determining how to process the payload.  
+
+> When a chunked message containing a non-empty trailer is received the recipient MAY process the fields (aside from those forbidden above) as if they were appended to the message's header section.  A recipient MUST ignore (or consider as an error) any fields that are forbidden to be sent in a trailer, since processing them as if they were present in the header section might bypass external security filters.
+
+Source: [Section 4.1.2](https://datatracker.ietf.org/doc/html/rfc7230#section-4.1.2)
 <br/><br/>
 
 
