@@ -48,12 +48,14 @@
     - multiple `Content-Length` header fields having differing field-values
     - a single `Content-Length` header field having an invalid value.
 - Multiple Content-Length header fields with same field-values OR single Content-Length header with multiple identical values is rejected as invalid.
-- Content-Length is only accepted with POST method. GET and DELETE have no defined payload semantics, so our webserver rejects it.
 - As allowed by RFC 7230 Section 3.3.3, our webserver requires Content-Length header if a message body is present, otherwise it returns 411: Length Required.
+- **Note:** Content-Length is only accepted with POST method. GET and DELETE have no defined payload semantics and given the potential of message bodies being used in request smuggling attacks, our webserver rejects it (also see updated specification in [RFC 9110](https://httpwg.org/specs/rfc9110.html#GET)).
 
 ## Transfer-Encoding
 - Error checking: if the chunked transfer coding is not the final encoding, the server returns 400: Bad Request status code and then closes the connection.
 - Only `chunked` Transfer-Encoding is accepted. Else returns 501: Not Implemented.
+- **Note**: Transfer-Encoding is only accepted with POST method. See last point in `Content-Length` above for explanation.
+
 
 # Message body
 - Read as a stream until an amount of octets equal to the message body length is read or the connection is closed.
