@@ -1,7 +1,7 @@
 # Limits
 - Target URI: 8192 bytes (otherwise returns 414: URI Too Long)
 - Header fields: 8192 bytes (otherwise returns 431: Request Header Fields Too Large)
-- Payload body: 1MB (otherwise returns 413: Payload Too Large). Can be edited through configuration file through `client_max_body_size` directive.
+- Payload body: 1MB (otherwise returns 413: Payload Too Large). Can be edited through configuration file using `client_max_body_size` directive.
 
 # Request line
 - Format: begins with a method token, followed by a single space (SP), the request-target, another single space (SP), the protocol version, and ends with CRLF.
