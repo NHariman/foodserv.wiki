@@ -22,35 +22,35 @@ These getters take a `host` and a `target` and will return the appropriate direc
 The getter will first check if the directive has been set in the target location context, and if so, return the location value of the directive. Otherwise it will return the default server context value of the directive OR throw an error if it is being misused.
 
 ```
-		// gets root
-		std::string 				GetRoot(std::string host, std::string target) const;
+// gets root
+std::string 				GetRoot(std::string host, std::string target) const;
 
-		// gets index
-		std::vector<std::string>	GetIndex(std::string host, std::string target) const;
+// gets index
+std::vector<std::string>	GetIndex(std::string host, std::string target) const;
 		
-		// gets client_max_body_size
-		size_t						GetMaxBodySize(std::string host, std::string target) const;
+// gets client_max_body_size
+size_t						GetMaxBodySize(std::string host, std::string target) const;
 
-		// gets error_page
-		std::vector<ErrorPage>		GetErrorPage(std::string host, std::string target) const;
+// gets error_page
+std::vector<ErrorPage>		GetErrorPage(std::string host, std::string target) const;
 
-		// gets autoindex
-		bool						GetAutoindex(std::string host, std::string target) const;
+// gets autoindex
+bool						GetAutoindex(std::string host, std::string target) const;
 
-		// gets return - ONLY RETURNS IF SET
-		ReturnDir					GetReturn(std::string host, std::string target) const;
+// gets return - ONLY RETURNS IF SET
+ReturnDir					GetReturn(std::string host, std::string target) const;
 
-		// gets fastcgi_pass - ONLY RETURNS IF SET
-		std::string					GetFastCGIPass(std::string host, std::string target) const;
+// gets fastcgi_pass - ONLY RETURNS IF SET
+std::string					GetFastCGIPass(std::string host, std::string target) const;
 
-		// gets allowed methods
-		bool						AllowMethod(std::string host, std::string target, std::string method) const;
+// gets allowed methods
+bool						AllowMethod(std::string host, std::string target, std::string method) const;
 
-		// gets the first server that matches the host name
-		ServerContext				GetHostServer(std::string host) const;
+// gets the first server that matches the host name
+ServerContext				GetHostServer(std::string host) const;
 
-		// gets the first server that matches the host/target combo
-		host_target_pair			GetHostTargetServer(std::string host, std::string target) const;
+// gets the first server that matches the host/target combo
+host_target_pair			GetHostTargetServer(std::string host, std::string target) const;
 ```
 
 **Misc available getters**
@@ -62,15 +62,15 @@ The getter will first check if the directive has been set in the target location
 
 Per `server` directive, a ServerContext class is created, creating a vector block per server. Each then contains the following variables:
 ```
-		std::vector<LocationContext>	_location_contexts;
-		std::pair<in_addr_t, int>	_listen;
-		std::vector<std::string>	_server_name;
-		std::string			_root;
-		std::vector<std::string>	_index;
-		int				_client_max_body_size;
-		std::vector<ErrorPage>		_error_page;
-		bool						_autoindex;
-		ReturnDir					_return_dir;
+std::vector<LocationContext>	_location_contexts;
+std::pair<in_addr_t, int>	_listen;
+std::vector<std::string>	_server_name;
+std::string			_root;
+std::vector<std::string>	_index;
+int				_client_max_body_size;
+std::vector<ErrorPage>		_error_page;
+bool						_autoindex;
+ReturnDir					_return_dir;
 ```
 
 These are private variables that cannot be edited. Their data can be acquired for use through the following methods:
@@ -92,15 +92,15 @@ These are private variables that cannot be edited. Their data can be acquired fo
 
 Within each server different location contexts can be defined. These are then stored in a vector of LocationContext classes. Each class contains the following private variables:
 ```
-		LocationUri				_location_uri;
-		bool					_autoindex;
-		std::string				_root;
-		std::vector<std::string>		_index;
-		int					_client_max_body_size;
-		std::vector<ErrorPage>			_error_page;
-		std::string				_fastcgi_pass;
-		AllowedMethods				_allowed_methods;
-		ReturnDir				_return_dir;
+LocationUri				_location_uri;
+bool					_autoindex;
+std::string				_root;
+std::vector<std::string>		_index;
+int					_client_max_body_size;
+std::vector<ErrorPage>			_error_page;
+std::string				_fastcgi_pass;
+AllowedMethods				_allowed_methods;
+ReturnDir				_return_dir;
 
 ```
 These can be acquired with the following methods:
@@ -151,11 +151,11 @@ fastcgi_pass and allowed_methods
 
 Except for the getters, the class also has some pure virtual methods:
 ```
-		virtual void						InitChecklist() = 0;
-       virtual int                      IsDirective(std::string directive) = 0;
-       virtual void                     GetDirectiveValuePairs(std::string data){ static_cast<void>(data); throw MethodNotSetException("GetDirectiveValuePairs()");}
-       virtual void                     SetValue(int directive, std::string value) = 0;
-       virtual void                     CheckListVerification() = 0;
+virtual void						InitChecklist() = 0;
+virtual int                      IsDirective(std::string directive) = 0;
+virtual void                     GetDirectiveValuePairs(std::string data){ static_cast<void>(data); throw MethodNotSetException("GetDirectiveValuePairs()");}
+virtual void                     SetValue(int directive, std::string value) = 0;
+virtual void                     CheckListVerification() = 0;
 ```
 
 These have been defined in both the Server and Location Contexts.
