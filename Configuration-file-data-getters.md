@@ -10,9 +10,9 @@ NginxConfig class is the main class which hosts the server contexts and their su
 From the nginx class, using a `host` and a `target` various directives can be queried directly.
 
 ### IMPORTANT! Always check if something has been set before using a get method ###
- ```
- bool						IsSetInHost(std::string host, std::string directive) const;
- bool						IsSetInTarget(std::string host, std::string target, std::string directive) const;
+ ```c++
+ bool	IsSetInHost(std::string host, std::string directive) const;
+ bool	IsSetInTarget(std::string host, std::string target, std::string directive) const;
  ```
 is used to check if a particular directive has been set, this is especially important for `fastcgi_pass`, `return` and `error_page` in LocationContext (target) and `return` and `error_page` in ServerContext (host).
 
@@ -61,7 +61,7 @@ host_target_pair			GetHostTargetServer(std::string host, std::string target) con
 ## ServerContext
 
 Per `server` directive, a ServerContext class is created, creating a vector block per server. Each then contains the following variables:
-```
+```c++
 std::vector<LocationContext>	_location_contexts;
 std::pair<in_addr_t, int>	_listen;
 std::vector<std::string>	_server_name;
@@ -91,7 +91,7 @@ These are private variables that cannot be edited. Their data can be acquired fo
 ## LocationContext
 
 Within each server different location contexts can be defined. These are then stored in a vector of LocationContext classes. Each class contains the following private variables:
-```
+```c++
 LocationUri				_location_uri;
 bool					_autoindex;
 std::string				_root;
@@ -150,12 +150,12 @@ LocationContext has the unique variables:
 fastcgi_pass and allowed_methods
 
 Except for the getters, the class also has some pure virtual methods:
-```
-virtual void						InitChecklist() = 0;
-virtual int                      IsDirective(std::string directive) = 0;
-virtual void                     GetDirectiveValuePairs(std::string data){ static_cast<void>(data); throw MethodNotSetException("GetDirectiveValuePairs()");}
-virtual void                     SetValue(int directive, std::string value) = 0;
-virtual void                     CheckListVerification() = 0;
+```c++
+virtual void InitChecklist() = 0;
+virtual int IsDirective(std::string directive) = 0;
+virtual void GetDirectiveValuePairs(std::string data){ static_cast<void>(data); throw MethodNotSetException("GetDirectiveValuePairs()");}
+virtual void SetValue(int directive, std::string value) = 0;
+virtual void CheckListVerification() = 0;
 ```
 
 These have been defined in both the Server and Location Contexts.
