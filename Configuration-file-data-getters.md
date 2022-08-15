@@ -53,6 +53,16 @@ ServerContext					GetHostServer(std::string host) const;
 host_target_pair				GetHostTargetServer(std::string host, std::string target) const;
 ```
 
+### host_target_pair struct
+host_target_pair is a std::pair<> wrapper that allows someone to save the host (servercontext) and a chosen target (locationcontext) for easy access.
+
+```c++
+struct host_target_pair : public std::pair<ServerContext, LocationContext> {
+	ServerContext server;
+	LocationContext location;
+};
+```
+
 **Misc available getters**
 - `std::string GetConfigFile() const;` Gets the string containing the entire config file, without comments.
 - `size_t GetServerContextAmount() const;` gets the amount of server contexts found
