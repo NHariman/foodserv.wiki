@@ -2,24 +2,24 @@
 - [Home](https://github.com/NHariman/foodserv/wiki)
 
 **PROJECT**
-- [Requirements](https://github.com/NHariman/foodserv/wiki/Rules)
-- [Functions](https://github.com/NHariman/foodserv/wiki/Functions)
+- [Requirements](https://github.com/NHariman/foodserv/wiki/PROJECT/Rules)
+- [Functions](https://github.com/NHariman/foodserv/wiki/PROJECT/Functions)
 
 **DOCUMENTATION**
-- [HTTP](https://github.com/NHariman/foodserv/wiki/HTTP)
-- [Configuration File](https://github.com/NHariman/foodserv/wiki/Configuration-file)
-- [Configuration file data getters](https://github.com/NHariman/foodserv/wiki/Configuration-file-data-getters)
-- [Request Header Specifications](https://github.com/NHariman/foodserv/wiki/Request-Header)
-- [Request Parser Documentation](https://github.com/NHariman/foodserv/wiki/Request-Parser-Documentation)
+- [Configuration File](https://github.com/NHariman/foodserv/wiki/DOCUMENTATION/Configuration-file)
+- [Configuration file data getters](https://github.com/NHariman/foodserv/wiki/DOCUMENTATION/Configuration-file-data-getters)
+- [Request Header Specifications](https://github.com/NHariman/foodserv/wiki/DOCUMENTATION/Request-Header)
+- [Request Parser Documentation](https://github.com/NHariman/foodserv/wiki/DOCUMENTATION/Request-Parser-Documentation)
+
+**NETWORK PROGRAMMING**
+- IP addresses and structs
+- System calls
+- 
 
 **ADDITIONAL INFORMATION**
+- [HTTP](https://github.com/NHariman/foodserv/wiki//ADDITIONAL/HTTP)
 - [Response Header components](https://github.com/NHariman/foodserv/wiki/Response-Header-Components)
 - [HTTP Methods, GET, POST, DELETE](https://github.com/NHariman/foodserv/wiki/HTTP-Requests:-GET-POST-DELETE)
 
 **RESOURCES**
 - [Links](https://github.com/NHariman/foodserv/wiki/Resources)
-./src/request/exception.hpp:37:7: error: exception specification of overriding function is more lax than base version
-class BadRequestException : public exception {
-      ^
-/Applications/Xcode.app/Contents/Developer/Platforms/MacOSX.platform/Developer/SDKs/MacOSX.sdk/usr/include/c++/v1/exception:103:13: note: overridden virtual function is here
-    virtual ~exception() _NOEXCEPT;
