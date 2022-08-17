@@ -9,7 +9,7 @@
 
 **HEADERS**
 - [Request Header Specifications](https://github.com/NHariman/foodserv/wiki/Request-Header)
-- [Response Header Specifications](https://github.com/NHariman/foodserv/wiki/Response-Header-Components)
+- [Response Header Specifications](https://github.com/NHariman/foodserv/wiki/Response-Header-Specifications)
 
 **DOCUMENTATION**
 - [Configuration Parsing methods](https://github.com/NHariman/foodserv/wiki/Configuration-Parsing-Documentation)
