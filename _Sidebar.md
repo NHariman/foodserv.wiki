@@ -26,6 +26,7 @@
 
 **RFC highlights**
 - [RFC 7230 - Message Syntax and Routing](https://github.com/NHariman/foodserv/wiki/RFC-7230-Highlights)
+- [RFC 7231 - Semantics and Content](https://github.com/NHariman/foodserv/wiki/RFC-7231-Highlights)
 
 **RESOURCES**
 - [Links](https://github.com/NHariman/foodserv/wiki/Resources)
