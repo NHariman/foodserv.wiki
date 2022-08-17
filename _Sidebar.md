@@ -21,7 +21,7 @@
 - 
 
 **ADDITIONAL INFORMATION**
-- [HTTP](https://github.com/NHariman/foodserv/wiki//ADDITIONAL/HTTP)
+- [HTTP](https://github.com/NHariman/foodserv/wiki/HTTP)
 - [HTTP Methods, GET, POST, DELETE](https://github.com/NHariman/foodserv/wiki/HTTP-Requests:-GET-POST-DELETE)
 
 **RFC highlights**
