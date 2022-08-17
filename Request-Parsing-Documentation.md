@@ -76,16 +76,17 @@ std::cout << parser.GetField("Host") << std::endl; // outputs "www.example.net"
 
 # URI class
 - Use: parse URI string into its individual components (host, path, query).
+- **Note**: Only accepts **either** a string containing the URI host component (without "/"s) or one containing the path (starts with "/").
 
 ### Public methods
 `URI(string const& uri_string)`
 - String constructor
-- **Takes**: origin-form URI string and parses it.
+- **Takes**: origin-form URI string or host component of URI and parses it.
 - Calls on `RequestTargetParser::Parse()`.
 
 `URI& operator=(string const& uri_string)`
 - Overloaded assignment operator; alternative to string constructor.
-- **Takes**: origin-form URI string, clears any currently-filled components, and parses the new string.
+- **Takes**: origin-form URI string/host component of URI, clears any currently-filled components, and parses the new string.
 - Calls on `RequestTargetParser::Parse()`.
 
 `string Get() const`
