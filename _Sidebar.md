@@ -2,8 +2,8 @@
 - [Home](https://github.com/NHariman/foodserv/wiki)
 
 **PROJECT**
-- [Requirements](https://github.com/NHariman/foodserv/wiki/PROJECT/Rules)
-- [Functions](https://github.com/NHariman/foodserv/wiki/PROJECT/Functions)
+- [Requirements](https://github.com/NHariman/foodserv/wiki/Rules)
+- [Functions](https://github.com/NHariman/foodserv/wiki/Functions)
 
 **DOCUMENTATION**
 - [Configuration File](https://github.com/NHariman/foodserv/wiki/DConfiguration-file)
