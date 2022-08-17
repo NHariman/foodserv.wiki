@@ -6,8 +6,8 @@
 - [Functions](https://github.com/NHariman/foodserv/wiki/PROJECT/Functions)
 
 **DOCUMENTATION**
-- [Configuration File](https://github.com/NHariman/foodserv/wiki/DOCUMENTATION/Configuration-file)
-- [Configuration file data getters](https://github.com/NHariman/foodserv/wiki/DOCUMENTATION/Configuration-file-data-getters)
+- [Configuration File](https://github.com/NHariman/foodserv/wiki/DConfiguration-file)
+- [Configuration file data getters](https://github.com/NHariman/foodserv/wiki/Configuration-file-data-getters)
 - [Request Header Specifications](https://github.com/NHariman/foodserv/wiki/Request-Header)
 - [Request Parser Documentation](https://github.com/NHariman/foodserv/wiki/Request-Parsing-Documentation)
 
