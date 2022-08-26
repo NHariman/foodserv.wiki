@@ -56,7 +56,6 @@ RequestParser parser;
 
 parser.Parse(request, "GET /world.txt HTTP/1.1\nHost: www.example.net\n\r\n");
 std::cout << parser.GetField("Host") << std::endl; // outputs "www.example.net"
-}
 ```
 
 
