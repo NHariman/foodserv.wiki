@@ -16,7 +16,7 @@ EV_SET(&kev, ident, filter, flags, fflags, data, udata);
 ## kqueue()
 *Creates a new kernel event queue and returns a desciptor.*
 
-Provides a method of notifying the user when an event happens or a condition holds, based on the results of small pieces of kernal code termed 'filters'. A kevent is identified byt he (ident, filter)pair. There may only be one unique kevent per queue.
+Provides a method of notifying the user when an event happens or a condition holds, based on the results of small pieces of kernal code termed 'filters'. A kevent is identified by the (ident, filter)pair. There may only be one unique kevent per queue.
 
 The filter is executed upon the initial registratoin of a kevent in order to detect whether a preexisting condition is present. The filter is also executed when an event is passed to the filter for evaluation. If the filter decides that the condition should be reported: the kevent is placed on the kqueue for the user to retrieve.
 
@@ -30,7 +30,7 @@ Calling close() on a fildes will remove any kevents that reference the fildes.
 Is used to register events with the queue, and return any pending events to the user. <br>
 `changelist` is a pointer to  an array of kevent structures *(defined in sys/event.h*). All changs contained in the changelist are applied before any pending events are read from the queue.<br>
 `nchanges` - gives the size of changelist.<br>
-`evenlist` - a pointer to an array of kevent structures.<br>
+`eventlist` - a pointer to an array of kevent structures.<br>
 `nevents` - the size of eventlist. It nevents is zero, kevent() will return immediately.<br>
 `timeout` - if not NULL, it specified a maximum interval to wait for an event.
 

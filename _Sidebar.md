@@ -16,7 +16,7 @@
 - [Request Parsing methods](https://github.com/NHariman/foodserv/wiki/Request-Parsing-Documentation)
 
 **NETWORK PROGRAMMING**
-- IP addresses and structs
+- [Basics](https://github.com/NHariman/foodserv/wiki/Basics.md)
 - System calls
 - 
 
