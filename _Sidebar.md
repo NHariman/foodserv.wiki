@@ -17,7 +17,7 @@
 
 **NETWORK PROGRAMMING**
 - [Basics](https://github.com/NHariman/foodserv/wiki/Basics.md)
-- System calls
+- [Setup](https://github.com/NHariman/foodserv/wiki/Setup.md)
 - 
 
 **ADDITIONAL INFORMATION**
