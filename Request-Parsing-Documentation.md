@@ -74,7 +74,7 @@ std::cout << parser.GetField("Host") << std::endl; // outputs "www.example.net"
 
 
 # URI class
-- Use: parse URI string into its individual components (host, path, query).
+- Use: parse URI string into its individual components (host, port, path, query).
 
 ### Public methods
 `URI(string const& uri_string)`
@@ -99,6 +99,12 @@ std::cout << parser.GetField("Host") << std::endl; // outputs "www.example.net"
 
 `string GetHost() const`
 - **Returns**: parsed host, e.g. "www.example.com".
+
+`string GetPort() const`
+- **Returns**: parsed port section of Host, e.g. "3030".
+
+`string GetHostWithPort() const`
+- **Returns**: parsed host + port, e.g. "localhost:80".
 
 `string GetPath() const`
 - **Returns**: parsed path, e.g. "/contact.php".
@@ -169,8 +175,8 @@ std::cout << uri.GetPath() << std::endl; // outputs "/world.txt"
 - Can throw: 400 (Bad Request).
 
 ### Public methods
-`size_t	Parse(string& uri_host, string const& input)`
-- **Takes**: a reference to a string (to fill) & the input string containing the host URI.
-- Parses input and when done, assigns parsed string to `uri_host` string.
+`size_t	Parse(URI& uri, string const& input)`
+- **Takes**: a reference to a URI object & the input string containing the host URI.
+- Parses input and when done, assigns parsed strings to applicable variables of `uri` object (i.e. host or port).
 - **Returns**: number of bytes read.
 - Calls on parent class `StateParser::ParseString()`.
