@@ -33,6 +33,8 @@ The best possible match is selected by looking at directives `listen` and `serve
     **b)** If multiple possible server blocks, go on to step 3.
 3. Find possible matches within the `server_name` directive.
 
+<br>
+
 > ### 1. Finding matches within the listen directive
 First look at the IP address and the port of the request. It matches this against the listen directive of the request to build a list of server blocks that can possible match the request. Parsing the serverblocks will isoloate the serverblocks blocks that can resolve the request.
 
@@ -56,6 +58,7 @@ server {
 }
 ```
 
+<br>
 
 > ### 2. Finding matches within the server_name directive
 When there are multiple listen directives that are equally specific, the request 'Host header' will be checked. <br>
