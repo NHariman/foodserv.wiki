@@ -29,7 +29,8 @@ The best possible match is selected by looking at directives `listen` and `serve
 
 ### Process in steps
 1. Find possible matches within the `listen` directive.
-2. If only one serverblock matches : *tadaaa this is the one serving the request*, if multiple possible server blocks, go on to step 3.
+2.  **a)** If only one serverblock matches : *tadaaa this is the one serving the request*.<br>
+    **b)** If multiple possible server blocks, go on to step 3.
 3. Find possible matches within the `server_name` directive.
 
 > ### 1. Finding matches within the listen directive
@@ -41,6 +42,31 @@ Rules for selection possible matches: <br>
     - A block missing a port but has an IP address 111.111.111.111 will be set to port 80, `111.111.111.111:80`.
     - When only the IP is missing and the port in 8080, the default IP will be set `0.0.0.0:8080`.
 
+EXAMPLE: If example.com is on port 80, with an IP of 192.168.1.10, the first block in this example will always be the one that accommodates the request, regardless of what the server_name directive says.
+
+```
+server {
+    listen 192.168.1.10;
+    ...
+}
+
+server {
+    listen 80;
+    server_name example.com;
+}
+```
 
 
-> ### Finding matches within the server_name directive
+> ### 2. Finding matches within the server_name directive
+When there are multiple listen directives that are equally specific, the request 'Host header' will be checked. <br>
+Host synthax: `Host: <host>:<port>` , `Host: developer.mozilla.org`<br>
+When typing `http://172.217.3.1` the host will be `Host: 172.217.3.100`.
+
+The server_name directives of each qualified server_block will be checked.
+- First attemp will be identifying a server_name mathcing the `Host` header of the request exactly. The first exact match found will be the server block serving the request.
+<!-- BACKLOG: nginx checks use of wildcard * -->
+- If no exact match found, we will use the default server block for that port and IP address combination.
+<!-- what do we use as default?
+    option 1: the first server_block in the config file
+    option 2: the first compatible server_block after selecting throught the listen directive -->
+
