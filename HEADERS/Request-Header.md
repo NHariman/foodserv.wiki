@@ -40,6 +40,7 @@
 
 ## Expect
 - Only `100-continue` is accepted. Else returns 417: Expectation Failed.
+- Our webserver only sends a 100 (Continue) response if request framing indicates a message is expected but nothing has been received yet.
 
 ## Host
 - Error checking: missing/multiple Host header fields or with invalid field-value returns 400: Bad Request.
