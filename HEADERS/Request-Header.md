@@ -1,6 +1,6 @@
 # Limits
-- Target URI: 8192 bytes (otherwise returns 414: URI Too Long)
-- Header fields: single or total field(s) cannot exceed 8192 bytes (otherwise returns 431: Request Header Fields Too Large)
+- Target URI: 8192 bytes (otherwise returns 414: URI Too Long).
+- Header fields: single or total field(s) cannot exceed 8192 bytes (otherwise returns 431: Request Header Fields Too Large).
 - Payload body: default 1MB (otherwise returns 413: Payload Too Large). Can be edited through configuration file using `client_max_body_size` directive.
 - Chunk extensions: 8192 bytes (otherwise returns 413: Payload Too Large).
 
