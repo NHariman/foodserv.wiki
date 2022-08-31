@@ -77,3 +77,7 @@ The server_name directives of each qualified server_block will be checked.
 
 
 
+### NOTE:
+Server Selection will never throw an exception. The NginxConfig class already checks if the config file is valid.<br>
+In the case that no good match is found the first server block will be chosen.<br>
+Conclusion: ServerSelection class will always return a server block.
