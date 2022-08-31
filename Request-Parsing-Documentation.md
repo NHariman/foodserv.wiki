@@ -40,14 +40,14 @@ std::cout << request.GetField("host") << std::endl; // outputs "www.example.com"
 
 # RequestParser class
 - Use: parse request header.
-- Inherits from StateParser superclass.
+- Inherits from AStateParser superclass.
 - Can throw: 400 (Bad Request).
 
 ### Public methods
 `size_t Parse(Request& request, char const* buffer)`
 - **Takes**: reference to Request object (to fill) and request as a char array for parsing.
 - **Returns**: number of bytes read.
-- Calls on parent class `StateParser::ParseString()`.
+- Calls on parent class `AStateParser::ParseString()`.
 
 ### Example usage
 ```c
@@ -61,7 +61,7 @@ std::cout << parser.GetField("Host") << std::endl; // outputs "www.example.net"
 
 # RequestLineParser class
 - Use: parse request line string into individual components (method, target, version).
-- Inherits from StateParser superclass.
+- Inherits from AStateParser superclass.
 - Can throw: 400 (Bad Request), 501 (Not Implemented), 505 (HTTP Version Not Supported).
 
 ### Public methods
@@ -69,7 +69,7 @@ std::cout << parser.GetField("Host") << std::endl; // outputs "www.example.net"
 - **Takes**: a reference to RequestLine struct (to fill) & the request line input string.
 - Parses input and fills RequestLine struct, to which it keeps a pointer.
 - **Returns**: number of bytes read.
-- Calls on parent class `StateParser::ParseString()`.
+- Calls on parent class `AStateParser::ParseString()`.
 - Private TargetHandler method calls on `URI` assignment operator, which calls on `RequestTargetParser::Parse()`.
 
 
@@ -144,7 +144,7 @@ std::cout << uri.GetPath() << std::endl; // outputs "/world.txt"
 
 # RequestTargetParser class
 - Use: parses origin-form URIs using finite state machine parsing algorithm.
-- Inherits from StateParser superclass.
+- Inherits from AStateParser superclass.
 - Friend class of URI, allowing it to push the parsed URI components.
 - Can throw: 400 (Bad Request), 414 (URI Too Long).
 
@@ -153,12 +153,12 @@ std::cout << uri.GetPath() << std::endl; // outputs "/world.txt"
 - **Takes**: a reference to a URI object and the input string containing the request target URI.
 - Parses input and fills in appropriate fields of `URI` object (path, query).
 - **Returns**: number of bytes read.
-- Calls on parent class `StateParser::ParseString()`.
+- Calls on parent class `AStateParser::ParseString()`.
 
 
 # HeaderFieldParser class
 - Use: parses input string into header field names and values.
-- Inherits from StateParser superclass.
+- Inherits from AStateParser superclass.
 - Can throw: 400 (Bad Request), 431 (Request Header Fields Too Large).
 
 ### Public methods
@@ -166,12 +166,12 @@ std::cout << uri.GetPath() << std::endl; // outputs "/world.txt"
 - **Takes**: a reference to a map (to fill) & the input string containing the header fields.
 - Parses input and pushes field name/value pairs to the map, to which it keeps a pointer.
 - **Returns**: number of bytes read.
-- Calls on parent class `StateParser::ParseString()`.
+- Calls on parent class `AStateParser::ParseString()`.
 
 
 # URIHostParser class
 - Use: parses host URI string.
-- Inherits from StateParser superclass.
+- Inherits from AStateParser superclass.
 - Can throw: 400 (Bad Request).
 
 ### Public methods
@@ -179,4 +179,4 @@ std::cout << uri.GetPath() << std::endl; // outputs "/world.txt"
 - **Takes**: a reference to a URI object & the input string containing the host URI.
 - Parses input and when done, assigns parsed strings to applicable variables of `uri` object (i.e. host or port).
 - **Returns**: number of bytes read.
-- Calls on parent class `StateParser::ParseString()`.
+- Calls on parent class `AStateParser::ParseString()`.

@@ -1,7 +1,8 @@
 # Limits
-- Target URI: 8192 bytes (otherwise returns 414: URI Too Long)
-- Header fields: 8192 bytes (otherwise returns 431: Request Header Fields Too Large)
-- Payload body: 1MB (otherwise returns 413: Payload Too Large). Can be edited through configuration file using `client_max_body_size` directive.
+- Target URI: 8192 bytes (otherwise returns 414: URI Too Long).
+- Header fields: single or total field(s) cannot exceed 8192 bytes (otherwise returns 431: Request Header Fields Too Large).
+- Payload body: default 1MB (otherwise returns 413: Payload Too Large). Can be edited through configuration file using `client_max_body_size` directive.
+- Chunk extensions: 8192 bytes (otherwise returns 413: Payload Too Large).
 
 # Request line
 - Format: begins with a method token, followed by a single space (SP), the request-target, another single space (SP), the protocol version, and ends with CRLF.
@@ -39,6 +40,7 @@
 
 ## Expect
 - Only `100-continue` is accepted. Else returns 417: Expectation Failed.
+- Our webserver only sends a 100 (Continue) response if request framing indicates a message is expected but nothing has been received yet.
 
 ## Host
 - Error checking: missing/multiple Host header fields or with invalid field-value returns 400: Bad Request.
