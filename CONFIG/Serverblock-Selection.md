@@ -22,6 +22,8 @@ The listen block can be configured to:
 
 <!-- TODO: localhost:80 -> accept this and change is to address 127.0.0.1 -->
 
+<!-- NOTE: need clarification on where it receives the IP. The port is always given, the IP can be given in server_name, but can an IP and a server_name be given, and is so how is this received. -->
+
 ## How Nginx decides which server block will handle the request
 *The procedure for detemining which server blocks will be used to satisfy a request.*
 
@@ -72,4 +74,6 @@ The server_name directives of each qualified server_block will be checked.
 <!-- what do we use as default?
     option 1: the first server_block in the config file
     option 2: the first compatible server_block after selecting throught the listen directive -->
+
+
 
