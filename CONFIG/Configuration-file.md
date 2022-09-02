@@ -4,7 +4,6 @@ To do that, nginx must be installed on the system and then one can do:
 `nginx -c {Path_to_config_file_starting_from_root} -t`
 
 # Server Context
-Each config file MUST contain server blocks inside the http block. Server blocks outside the http block will be ignored.
 The block contains the server configuration files for a server block for a website.
 
 ## Contains:
@@ -13,7 +12,11 @@ The block contains the server configuration files for a server block for a websi
 - server_name (default: localhost), allows multiple domains to be served from a single IP address. Ideally, it should be created per domain or site. based on the request header it receives, the server decides which domain to serve.
 - root (default: /var/www/html)
 - index (default: index.html)
-- Location Context
+- client_max_body_size (default: 1)
+- error_page (default: empty)
+- autoindex (default: off)
+- return (default: empty)
+- Location Context (default: "/{}")
 
 # Location Context
 A Location block covers requests for specific files and folders. It also allows NGINX to respond to requests for resources within the server.
@@ -42,8 +45,8 @@ example:
 ```
 allowed_methods GET POST DELETE ;
 ```
-- fastcgi_pass (OPTIONAL)
-    - fastcgi tells nginx to forward requests from clients to a backend server. [(more info here)](https://www.digitalocean.com/community/tutorials/understanding-and-implementing-fastcgi-proxying-in-nginx)
+- cgi_pass (OPTIONAL)
+    - cgi_pass tells nginx to forward requests from clients to a backend server. It is a custom directive derived from an old nginx functionality that takes two arguments, the first is the file extension and the second is the uri towards what program is used to run the script. [(more info here)](https://www.digitalocean.com/community/tutorials/understanding-and-implementing-fastcgi-proxying-in-nginx)
  examples:
  ```
                 location / {
@@ -54,7 +57,7 @@ allowed_methods GET POST DELETE ;
                }
 
                location /cgi-bin {
-                     fastcgi_pass http://127.0.0.1:8080;
+                     cgi_pass .py http://127.0.0.1:8080;
               }
 ```
 - return, takes a return code and an url
