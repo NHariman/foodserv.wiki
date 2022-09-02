@@ -10,7 +10,7 @@ The block contains the server configuration files for a server block for a websi
 - listen (default: 80), tells NGINX the hostname/IP and the TCP port where it should listen for HTTP connections
     - if multiple listens to the same port occur the file will fail
 - server_name (default: localhost), allows multiple domains to be served from a single IP address. Ideally, it should be created per domain or site. based on the request header it receives, the server decides which domain to serve.
-- root (default: /var/www/html)
+- root, takes string (default: /var/www/html)
 - index (default: index.html)
 - client_max_body_size (default: 1)
 - error_page (default: empty)
@@ -40,6 +40,8 @@ location /uri/ {} // a directory, in this case, one must find an index file with
 ```
 - root, indicates which folder to start looking for files in
 - index, indicates which index files to select
+- client_max_body_size
+- autoindex
 - allowed_methods, a custom keyword for webserver that allows a user to specify what methods are allowed within said location block. On default, no methods are allowed and the string will be empty. Only the methods GET, POST and DELETE are implemented.
 example:
 ```
