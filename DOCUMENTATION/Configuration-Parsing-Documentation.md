@@ -81,7 +81,7 @@ Some variables within the server and location contexts share the same custom dat
 - `std::string getInputURI() const;` - returns the UNPARSED URI
 - `bool IsDirectory() const;` - checks if URI is a directory.
 
-### CGIPass
+#### CGIPass
 - `std::string		GetFileExtension() const;` - gets file extension from CGIPass
 - `std::string		GetExecutablePath() const;` - gets path to the executable for the CGI script
 
