@@ -11,7 +11,7 @@ It uses a `host` string, `port` string, `target` string and the `NginxConfig` cl
 If `host` does not match any given `server_name` + `listen` then the first server is given.
 If `target` is not matched exactly, the data from the location context with the closest match is given.
 
-It is set up using the `Setup(NginxConfig *config, std::string host, std::string port, std::string target)` function.
+It is set up using the `Setup(NginxConfig *config, std::string host, std::string port, std::string target)` method.
 Example:
 ```c++
 NginxConfig input_file("Default.conf");
