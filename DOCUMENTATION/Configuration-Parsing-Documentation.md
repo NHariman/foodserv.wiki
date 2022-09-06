@@ -6,7 +6,7 @@ All classes are entirely written in coplien form in order for easy copying into 
 
 ## TargetConfig Class
 TargetConfig is an intermediate class that inherits from parent class `LocationContext` and grandparent class `ConfigValues`.
-It takes a `host` string, `port` string, `target` string and the `NginxConfig` class and retrieves only the data relevant to the given host/port/target combination.
+It uses a `host` string, `port` string, `target` string and the `NginxConfig` class to in its `setup()` method and retrieves only the data relevant to the given host/port/target combination.
 
 If `host` does not match any given `server_name` + `listen` then the first server is given.
 If `target` is not matched exactly, the data from the location context with the closest match is given.
