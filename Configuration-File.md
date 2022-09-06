@@ -19,8 +19,7 @@ The block contains the server configuration files for a server block for a websi
 - Location Context (default: "`/ {}`")
 
 # Location Context
-A Location block covers requests for specific files and folders. It also allows NGINX to respond to requests for resources within the server.
-The locations are literal string matches.
+A Location block covers requests for specific files and folders. It also allows NGINX to respond to requests for resources within the server. If a directive is not set in a Location, the value of the Server will be used. Except for with Location specific Directives like `cgi_pass` and `allowed_method`.
 
 Multiple location blocks can be found inside a server block. However, in the event of duplicate uri names, an error is thrown.
 
@@ -56,7 +55,7 @@ cgi_pass .py /path/to/folder;
 - return, takes a return code and an url
 example:
 ```
-return 301 $scheme://www.new-name.com$request_uri;
+return 301 http://info.cern.ch/;
 ```
 
 # Example of a config file:
