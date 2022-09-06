@@ -53,7 +53,7 @@ std::string				_root;
 std::vector<std::string>		_index;
 int					_client_max_body_size;
 std::vector<ErrorPage>			_error_page;
-CGIPass				_cgi_pass;
+CGIPass					_cgi_pass;
 AllowedMethods				_allowed_methods;
 ReturnDir				_return_dir;
 
