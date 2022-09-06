@@ -3,9 +3,8 @@ Because our server is based on nginx config files, we use the nginx command to c
 To do that, nginx must be installed on the system and then one can do:
 `nginx -c {Path_to_config_file_starting_from_root} -t`
 
-# Configuration File components
-
-***
+# Configuration File Components:
+Every configuration file MUST start with a server context, anything outside of a server context will be seen as a mistake and the file will not be deemed valid.
 
 # Server Context
 The block contains the server configuration files for a server block for a website.
