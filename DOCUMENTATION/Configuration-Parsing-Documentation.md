@@ -1,10 +1,49 @@
-# How to use NginxConfig class to get the configuration data.
+# Getting the Configuration Data
 
 After loading in the nginx-esque configuration file, the data is parsed, tokenized and validated via the various subclasses. Each subclass has their own available public methods for use. Below is a short summary of the available getters per class. For full explanation on how a basic configuration file works see [config file](https://github.com/NHariman/foodserv/wiki/Configuration-file)
 
 All classes are entirely written in coplien form in order for easy copying into other variables and default constructors are available for easy copying.
 
-## NginxConfig
+## TargetConfig Class
+TargetConfig is an intermediate class that inherits from parent class `LocationContext` and grandparent class `ConfigValues`.
+It takes a `host` string, `port` string, `target` string and the `NginxConfig` class and retrieves only the data relevant to the given host/port/target combination.
+
+If `host` does not match any given `server_name` + `listen` then the first server is given.
+If `target` is not matched exactly, the data from the location context with the closest match is given.
+
+It is set up using the `Setup(NginxConfig *config, std::string host, std::string port, std::string target)` function.
+Example:
+```c++
+NginxConfig input_file("Default.conf");
+		
+TargetConfig target;
+target.SetupTargetConfig("localhost", "80", "/", &input_file);
+```
+
+The class contains the following getters:
+```c++
+		bool						IsAllowedMethod(std::string method);
+		CGIPass						GetCGIPass() const;
+		std::string					GetRoot() const;
+		std::vector<std::string> 			GetIndex() const;
+		size_t						GetMaxBodySize() const;
+		std::vector<ErrorPage>				GetErrorPage() const;
+		bool						GetAutoindex() const;
+		ReturnDir 					GetReturn() const;
+
+		std::string					GetFinalPath() const;
+
+		ServerContext					GetServer() const;
+		LocationContext					GetLocation() const;
+
+```
+The first few are standard directive getters, the data is obtained either from the `LocationContext` class or the `ServerContext` class depending on if the directive was set in `LocationContext` or not.
+
+`GetFinalPath()` is a unique getter that returns the final parsed path to the target.
+
+`GetServer()` and `GetLocation()` returns the `ServerContext` or the `LocationContext` belonging to that instance of the `TargetConfig` class.
+
+## NginxConfig Class
 
 NginxConfig class is the main class which hosts the server contexts and their subsequent location contexts. This will act as the main entry point.
 
