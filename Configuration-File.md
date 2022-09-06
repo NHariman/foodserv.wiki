@@ -16,7 +16,7 @@ The block contains the server configuration files for a server block for a websi
 - error_page (default: empty)
 - autoindex (default: off)
 - return (default: empty)
-- Location Context (default: "/{}")
+- Location Context (default: "`/ {}`")
 
 # Location Context
 A Location block covers requests for specific files and folders. It also allows NGINX to respond to requests for resources within the server.
@@ -42,30 +42,54 @@ location /uri/ {} // a directory, in this case, one must find an index file with
 - index, indicates which index files to select
 - client_max_body_size
 - autoindex
-- allowed_methods, a custom keyword for webserver that allows a user to specify what methods are allowed within said location block. On default, no methods are allowed and the string will be empty. Only the methods GET, POST and DELETE are implemented.
+- allowed_methods, (default GET: false, POST: false, DELETE: false). A custom keyword for webserver that allows a user to specify what methods are allowed within said location block. On default, no methods are allowed and the string will be empty. Only the methods GET, POST and DELETE are implemented.
 example:
 ```
 allowed_methods GET POST DELETE ;
 ```
-- cgi_pass (OPTIONAL)
-    - cgi_pass tells nginx to forward requests from clients to a backend server. It is a custom directive derived from an old nginx functionality that takes two arguments, the first is the file extension and the second is the uri towards what program is used to run the script. [(more info here)](https://www.digitalocean.com/community/tutorials/understanding-and-implementing-fastcgi-proxying-in-nginx)
+- cgi_pass (default: not set)
+    - cgi_pass tells nginx to forward requests from clients to a backend server. It is a custom directive derived from an old nginx functionality that takes two arguments, the first is the file extension and the second is the uri towards what program is used to run the script. [(more info here)](https://www.digitalocean.com/community/tutorials/understanding-and-implementing-fastcgi-proxying-in-nginx) [(and here)](https://www.garshol.priv.no/download/text/http-tut.html)
  examples:
  ```
-                location / {
-                       autoindex on;
-               }
-              location /test/ {
-                       autoindex on;
-               }
-
-               location /cgi-bin {
-                     cgi_pass .py http://127.0.0.1:8080;
-              }
+cgi_pass .py /path/to/folder;
 ```
 - return, takes a return code and an url
 example:
 ```
 return 301 $scheme://www.new-name.com$request_uri;
+```
+
+# Example of a config file:
+This is the default configuration file used by the server, found in `config_files/default.conf`
+```
+server{
+               listen 80;
+               server_name localhost www.localhost;
+
+               root /var/www/html;
+
+               # Add index.php to the list if you are using PHP
+               index index.php index.html index.htm index.nginx-debian.html;
+
+               location / {
+                       autoindex on;
+                       root /a_place;
+                       index a_name;
+                       allowed_methods GET;
+                       client_max_body_size 5M;
+                       return 301 http://info.cern.ch/;
+               }
+              location /test {
+                       autoindex on;
+               }
+
+               location /cgi-bin {
+                     cgi_pass .py /usr/bin/python3;
+              }
+               client_max_body_size 64M;
+               autoindex off;
+               return 301 http://info.cern.ch/;
+}
 ```
 
 # Variables to implement ($var)
