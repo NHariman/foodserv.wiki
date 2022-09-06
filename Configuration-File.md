@@ -9,14 +9,49 @@ The block contains the server configuration files for a server block for a websi
 ## Contains:
 - listen (default: 80), tells NGINX the hostname/IP and the TCP port where it should listen for HTTP connections
     - if multiple listens to the same port occur the file will fail
+```
+listen 80;
+```
 - server_name (default: localhost), allows multiple domains to be served from a single IP address. Ideally, it should be created per domain or site. based on the request header it receives, the server decides which domain to serve.
+```
+server_name localhost www.localhost;
+```
 - root, takes string (default: /var/www/html)
+```
+root /var/www/html;
+```
 - index (default: index.html)
+```
+index index.php index.html index.htm index.nginx-debian.html;
+```
 - client_max_body_size (default: 1)
+```
+client_max_body_size 64M;
+```
 - error_page (default: empty)
+```
+error_page 404             /404.html;
+error_page 500 502 503 504 /50x.html;
+```
 - autoindex (default: off)
+```
+autoindex off;
+```
 - return (default: empty)
+```
+return 301 http://info.cern.ch/;
+```
 - Location Context (default: "`/ {}`")
+```
+               location / {
+                       autoindex on;
+                       root /a_place;
+                       index a_name;
+                       allowed_methods GET;
+                       client_max_body_size 5M;
+                       return 301 http://info.cern.ch/;
+               }
+```
 
 # Location Context
 A Location block covers requests for specific files and folders. It also allows NGINX to respond to requests for resources within the server. If a directive is not set in a Location, the value of the Server will be used. Except for with Location specific Directives like `cgi_pass` and `allowed_method`.
@@ -38,9 +73,21 @@ location /uri {} // an exact url
 location /uri/ {} // a directory, in this case, one must find an index file within that directory.
 ```
 - root, indicates which folder to start looking for files in
+```
+root /var/www/html;
+```
 - index, indicates which index files to select
+```
+index index.php index.html index.htm index.nginx-debian.html;
+```
 - client_max_body_size
+```
+client_max_body_size 64M;
+```
 - autoindex
+```
+autoindex off;
+```
 - allowed_methods, (default GET: false, POST: false, DELETE: false). A custom keyword for webserver that allows a user to specify what methods are allowed within said location block. On default, no methods are allowed and the string will be empty. Only the methods GET, POST and DELETE are implemented.
 example:
 ```
