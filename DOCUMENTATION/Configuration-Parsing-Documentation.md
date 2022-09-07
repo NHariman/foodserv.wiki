@@ -9,7 +9,7 @@ TargetConfig is an intermediate class that inherits from parent class `LocationC
 It uses a `host` string, `port` string, `target` string and the `NginxConfig` class to in its `setup()` method and retrieves only the data relevant to the given host/port/target combination.
 
 If `host` does not match any given `server_name` + `listen` then the first server is given.
-If `target` is not matched exactly, the data from the location context with the closest match is given.
+If `target` is not matched exactly, the data from the location context with the closest match is given. If no closest match is found it will return the data in the `/` location.
 
 It is set up using the `Setup(NginxConfig *config, std::string host, std::string port, std::string target)` method.
 Example:
@@ -17,7 +17,7 @@ Example:
 NginxConfig input_file("Default.conf");
 		
 TargetConfig target;
-target.SetupTargetConfig("localhost", "80", "/", &input_file);
+target.Setup(&input_file, "localhost", "80", "/");
 ```
 
 The class contains the following getters:
@@ -42,6 +42,8 @@ The first few are standard directive getters, the data is obtained either from t
 `GetFinalPath()` is a unique getter that returns the final parsed path to the target.
 
 `GetServer()` and `GetLocation()` returns the `ServerContext` or the `LocationContext` belonging to that instance of the `TargetConfig` class.
+
+It's important to note for `return` and `CGIPass` their respective `IsSet()` should be called to find out if there is content to use within those classes. Same for `ErrorPage vector` which should be queried with `IsEmpty()` before use.
 
 ## NginxConfig Class
 
