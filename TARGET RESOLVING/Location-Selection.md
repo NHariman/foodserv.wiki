@@ -15,6 +15,7 @@ location [URI] {
 ```
 
 Within the location block the following directives can be set:
+- 
 
 
 ### Location matching 
