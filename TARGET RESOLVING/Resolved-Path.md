@@ -32,12 +32,14 @@ location / {
 
 ## Alias Directive
 
+<!-- https://stackoverflow.com/questions/10631933/nginx-static-file-serving-confusion-with-root-alias -->
+<!-- https://fedingo.com/nginx-alias-vs-root/ -->
 
 <!-- 
 NOTES:
 - is index only used if a location block URI ends with a slash?
 - is it ignored or is it an exception if this is put in a block that does not end with a slash
-- do we use try_files
+- ERROR: when root and alias in same location block, or even server block.
 - are we going to redirect index appended URI requests to check location again
     - i.e. when the index ends with .php -> redirect to fastcgi block
 
