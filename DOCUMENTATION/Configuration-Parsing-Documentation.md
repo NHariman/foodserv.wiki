@@ -25,6 +25,7 @@ The class contains the following getters:
 		bool						IsAllowedMethod(std::string method);
 		CGIPass						GetCGIPass() const;
 		std::string					GetRoot() const;
+		std::string					GetAlias() const;
 		std::vector<std::string> 			GetIndex() const;
 		size_t						GetMaxBodySize() const;
 		std::vector<ErrorPage>				GetErrorPage() const;
@@ -64,7 +65,7 @@ std::vector<std::string>	_server_name;
 std::string			_root;
 std::vector<std::string>	_index;
 int				_client_max_body_size;
-std::vector<ErrorPage>		_error_page;
+std::map<int, std::string>	_error_page;
 bool				_autoindex;
 ReturnDir			_return_dir;
 ```
@@ -81,7 +82,7 @@ These are private variables that cannot be edited. Their data can be acquired fo
 - `std::string			GetRoot() const;` - gets root directive within server context
 - `std::vector<std::string>	GetIndex() const;` - Get vector of indexes in `std::string` format.
 - `size_t				GetClientMaxBodySize() const;` - Gets client_max_body_size in size_t form.
-- `std::vector<ErrorPage>	GetErrorPage() const;` - gets vector of error_page entries in format `ErrorPage`. (See ErrorPage header for getters)
+- `std::map<int, std::string>	GetErrorPage() const;` - gets vector of error_page entries in format `ErrorPage`. (See ErrorPage header for getters)
 - `bool				IsSet(std::string key) const;` - checks if a certain directive indicated by `key` has been set or not.
 
 ## LocationContext
@@ -90,10 +91,11 @@ Within each server different location contexts can be defined. These are then st
 ```c++
 LocationUri				_location_uri;
 bool					_autoindex;
-std::string				_root;
+std::string				_root; // cannot be set if alias is set
+std::string				_alias; // cannot be set if root is set
 std::vector<std::string>		_index;
 int					_client_max_body_size;
-std::vector<ErrorPage>			_error_page;
+std::map<int, std::string>		_error_page;
 CGIPass					_cgi_pass;
 AllowedMethods				_allowed_methods;
 ReturnDir				_return_dir;
@@ -110,7 +112,7 @@ These getters throw exception classes if accessed when they shouldn't be.
 - `std::vector<std::string>	GetIndex() const;` - returns available indexes for the location context as a vector of strings.
 - `int							GetClientMaxBodySize() const;` - returns client_max_body_size in int.
 - `CGIPass					GetCGIPass() const;` - returns of `CGIPass` class.
-- `std::vector<ErrorPage>		GetErrorPage() const;` - returns a vector of type ErrorPage (see ErrorPage header for information about getters)
+- `std::map<int, std::string>			GetErrorPage() const;` - returns a vector of type ErrorPage (see ErrorPage header for information about getters)
 - `AllowedMethods				GetAllowedMethods() const;` - returns AllowedMethods in type AllowedMethods. (Check AllowedMethods for getters)
 
 ### Available directive classes
@@ -125,11 +127,6 @@ Some variables within the server and location contexts share the same custom dat
 #### CGIPass
 - `std::string		GetFileExtension() const;` - gets file extension from CGIPass
 - `std::string		GetExecutablePath() const;` - gets path to the executable for the CGI script
-
-#### ErrorPage
-- `std::string			GetUri() const;` - Gets error_page uri
-- `std::vector<int>	GetCodes() const;` - Gets the error codes that belong to a certain uri in a vector of ints.
-- `void				PrintCodes() const;` - just prints codes and the uri.
 
 #### AllowedMethods
 - `bool GetGET() const;` - returns if GET method is allowed
