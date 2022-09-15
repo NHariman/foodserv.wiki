@@ -81,29 +81,29 @@ std::cout << request.GetField("host") << std::endl; // outputs "www.example.com"
 - **Takes**: origin-form URI string, clears any currently-filled components, and parses the new string.
 - Calls on internal `ParseInput` method which determines if the string is a host or path URI and calls the appropriate parser (`URIHostParser` or `RequestTargetParser`).
 
-`string Get() const`
+`string const& Get() const`
 - Simplified getter for external users.
 - **Returns**: parsed URI as a single string with appropriate prefixes for host and queries, e.g. "www.example.com/contact.php?where=here"
 
-`string GetInputURI() const`
+`string const& GetInputURI() const`
 - **Returns**: original input URI string.
 
-`string GetParsedURI() const`
+`string const& GetParsedURI() const`
 - **Returns**: parsed URI as a single string with appropriate prefixes for host and queries.
 
-`string GetHost() const`
+`string const& GetHost() const`
 - **Returns**: parsed host, e.g. "localhost".
 
-`string GetPort() const`
+`string const& GetPort() const`
 - **Returns**: parsed port section of Host, e.g. "80".
 
 `string GetHostWithPort() const`
 - **Returns**: parsed host + port, e.g. "localhost:80".
 
-`string GetPath() const`
+`string const& GetPath() const`
 - **Returns**: parsed path, e.g. "/contact.php".
 
-`string GetQuery() const`
+`string const& GetQuery() const`
 - **Returns**: parsed query, e.g. "where=here".
 
 `void SetHost(string const& host)`
