@@ -1,5 +1,6 @@
 # Request class
-- Takes request, calls parser on it, and keeps track of components (request method, request target, HTTP version, header fields, message body) as well as bytes read.
+- Takes request message and parses it into its components (request method, request target, HTTP version, header fields, message body). Keeps track of bytes read.
+- Inherits from AHTTPMessage superclass.
 
 ### Public methods
 `Request(NginxConfig* config)`
@@ -15,10 +16,10 @@
 - **Returns**: const-reference to private TargetConfig variable.
 - `TargetConfig` object contains config values for the specific request target.
 
-`string GetMethod() const`
+`string const& GetMethod() const`
 - **Returns**: parsed request method.
 
-`string GetTargetString() const`
+`string const& GetTargetString() const`
 - **Returns**: parsed request target URI as a single string (after percent-decoding if applicable).
 - Calls on `URI::Get()`.
 
@@ -26,30 +27,20 @@
 - **Returns**: const-reference to private URI variable.
 - `URI` object contains the request target host, path, and query.
 
-`string GetVersion() const`
-- **Returns**: parsed HTTP version as a string, e.g. "HTTP/1.1".
-
-`string GetField(string field_name) const`
-- **Takes**: name of header field (**case-insensitive**).
-- **Returns**: value of said header field.
-- OR returns macro `NO_VAL` if no such header field found. Macro is defined as "NO SUCH HEADER FIELD" in `request_parser.hpp`.
-- Use: `string host_val = request_parser.GetField("host")`
-
-`typename Request::FieldsMap const& GetFields() const`
-- **Returns**: const-reference to private map<string,string> variable.
-- `FieldsMap` contains the request header fields and values.
-
-`string GetMessageBody() const`
-- **Returns**: parsed message body.
-
-`Request::Status GetStatus() const`
+`Request::Status GetRequestStatus() const`
 - **Returns**: current status of request (Bad, Complete, Incomplete, or Expect).
 
-`int GetStatusCode() const`
-- **Returns**: error code in case of error.
+`void SetMethod(string const& method)`
+- Sets private request `_method` variable to `method`.
+- **Takes**: method string.
 
-`void SetStatus(Request::Status status)`
-- Sets private `_status` variable to `status`.
+`void SetTarget(string const& target)`
+- Sets request target `URI` object to `target`.
+- **Takes**: host string.
+- Calls on `RequestTargetParser` through `URI::Operator=()`.
+
+`void SetRequestStatus(Request::Status status)`
+- Sets private `_request_status` variable to `status`.
 - **Takes**: new status value.
 
 `void SetTargetHost(string const& host)`
@@ -57,7 +48,7 @@
 - **Takes**: host string.
 - Calls on `URI::SetHost(string)` which parses input and checks if it's a valid host string.
 
-`void SetFinalTargetPath(string const& target_path)`
+`void SetResolvedTargetPath(string const& target_path)`
 - Sets request target `URI` object member `_path` to `target_path`, which should be final path which server searches for file.
 - **Takes**: target path which has been resolved with config file directives.
 
@@ -190,12 +181,11 @@ AStateParser(State starting_state, State ending_state)
 - Can throw: 400 (Bad Request), 501 (Not Implemented), 505 (HTTP Version Not Supported).
 
 ### Public methods
-`size_t	Parse(RequestLine& request_line, string const& input)`
-- Parses input and fills RequestLine struct, to which it keeps a pointer.
-- **Takes**: a reference to RequestLine struct (to fill) & the request line input string.
+`size_t	Parse(Request& request, string const& input)`
+- Parses input and fills attributes of Request, to which it keeps a pointer.
+- **Takes**: a reference to Request (to fill) & the request line input string.
 - **Returns**: number of bytes read.
 - Calls on parent class `AStateParser::ParseString()`.
-- Private TargetHandler method calls on `URI` assignment operator, which calls on `RequestTargetParser::Parse()`.
 
 
 # RequestTargetParser class
@@ -231,9 +221,9 @@ AStateParser(State starting_state, State ending_state)
 - Can throw: 400 (Bad Request), 431 (Request Header Fields Too Large).
 
 ### Public methods
-`size_t	Parse(map<string, string>& fields, string const& input)`
-- Parses input and pushes field name/value pairs to the header fields map, to which it keeps a pointer.
-- **Takes**: a reference to header fields map & the input string containing the header fields.
+`size_t	Parse(Request& request, string const& input)`
+- Parses input and fills the header fields map in Request.
+- **Takes**: a reference to Request & the input string containing the header fields.
 - **Returns**: number of bytes read.
 - Calls on parent class `AStateParser::ParseString()`.
 
@@ -260,7 +250,7 @@ AStateParser(State starting_state, State ending_state)
 
 ### Public methods
 `size_t	Parse(Request& request, string const& input)`
-- Parses input into `request->_msg_body` and `_header_fields` (if trailer fields are present).
+- Parses input into Request's message_body attribute and header_fields map (if trailer fields are present).
 - **Takes**: a reference to `Request` object & the input string containing the message.
 - **Returns**: number of bytes read.
 - Calls on parent class `AStateParser::ParseString()`.
