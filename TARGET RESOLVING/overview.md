@@ -29,4 +29,4 @@ Within a server block, there can be multiple location blocks. For more informati
 
 ### Getting the final path
 When the location block is selected, we need to get the final path where to look for the HTML files that we will serve the client. To do this, we need to look at multiple directives like root, alias and index:
-#### [Resolved Path]()
+#### [Resolved Path](./Resolved-Path.md)
