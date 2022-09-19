@@ -6,7 +6,7 @@
 
 **Configuration File**
 - [Configuration File](https://github.com/NHariman/foodserv/wiki/Configuration-file)
-- [Target Resolving](https://github.com/NHariman/foodserv/wiki/TARGETRESOLVING/overwiew)
+- [Target Resolving](https://github.com/NHariman/foodserv/wiki/overview)
 
 **HTTP Headers**
 - [Request Header Specifications](https://github.com/NHariman/foodserv/wiki/Request-Header)
