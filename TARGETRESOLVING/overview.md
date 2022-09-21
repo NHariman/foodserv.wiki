@@ -1,15 +1,4 @@
 # Resolving a request
- <!--
- - explain what is checked in the config file
- - server selection
- - location selection
- - getting the final path
-    - index
-    - uri uri tryfiles
-    - aliassing
-    - root
- -->
-
 When getting a http request, we look at the configuration file how to handle this.
 
 <hr>
