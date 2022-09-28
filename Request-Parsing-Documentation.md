@@ -1,6 +1,6 @@
 # Request class
 - Takes request message and parses it into its components (request method, request target, HTTP version, header fields, message body). Keeps track of bytes read.
-- Inherits from AHTTPMessage superclass.
+- Inherits from HTTPMessage superclass.
 
 ### Public methods
 `Request(NginxConfig* config)`
