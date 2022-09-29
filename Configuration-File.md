@@ -103,7 +103,10 @@ allowed_methods GET POST DELETE ;
 [(more info here)](https://www.digitalocean.com/community/tutorials/understanding-and-implementing-fastcgi-proxying-in-nginx) [(and here)](https://www.garshol.priv.no/download/text/http-tut.html)
  examples:
  ```
-cgi_pass .py /path/to/folder;
+cgi_pass .py /path/to/executable;
+OR
+cgi_pass ./executable.cgi
+
 ```
 - return, takes a return code and an url
 example:
