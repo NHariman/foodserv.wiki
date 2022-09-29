@@ -15,12 +15,12 @@
 **Documentation**
 - [Configuration Parsing methods](https://github.com/NHariman/foodserv/wiki/Configuration-Parsing-Documentation)
 - [Request Parsing methods](https://github.com/NHariman/foodserv/wiki/Request-Parsing-Documentation)
-- [CGI Parsing methods](https://github.com/NHariman/foodserv/wiki/CGI-(Common-Gateway-Interface)-Parsing-Documentation)
 
 **Network Programming**
 - [Basics](https://github.com/NHariman/foodserv/wiki/Basics)
 - [Setup](https://github.com/NHariman/foodserv/wiki/Setup)
 <!-- - [kqueue](https://github.com/NHariman/foodserv/wiki/kqueue) --> 
+- [CGI Parsing methods](https://github.com/NHariman/foodserv/wiki/CGI-(Common-Gateway-Interface))
 
 **HTTP Information**
 - [HTTP](https://github.com/NHariman/foodserv/wiki/HTTP)
