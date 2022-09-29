@@ -221,9 +221,9 @@ AStateParser(State starting_state, State ending_state)
 - Can throw: 400 (Bad Request), 431 (Request Header Fields Too Large).
 
 ### Public methods
-`size_t	Parse(Request& request, string const& input)`
-- Parses input and fills the header fields map in Request.
-- **Takes**: a reference to Request & the input string containing the header fields.
+`size_t	Parse(HTTPMessage& message, string const& input)`
+- Parses input and fills the header fields map in the HTTPMessage object.
+- **Takes**: a reference to an HTTPMessage object (can be a Request or Response object) & the input string containing the header fields.
 - **Returns**: number of bytes read.
 - Calls on parent class `AStateParser::ParseString()`.
 
