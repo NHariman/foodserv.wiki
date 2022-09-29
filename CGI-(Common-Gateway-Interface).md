@@ -1,4 +1,4 @@
-# CGI (Common Gateway Interface)
+
 
 ## What is it?
 CGI stands for Common Gateway Interface, it is a standard for external gateway programs to interface with information servers (like HTTP servers).
