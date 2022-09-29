@@ -105,7 +105,7 @@ allowed_methods GET POST DELETE ;
  ```
 cgi_pass .py /path/to/executable;
 OR
-cgi_pass ./executable.cgi
+cgi_pass ./executable.cgi;
 
 ```
 - return, takes a return code and an url
