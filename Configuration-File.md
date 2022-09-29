@@ -97,7 +97,10 @@ example:
 allowed_methods GET POST DELETE ;
 ```
 - cgi_pass (default: not set)
-    - cgi_pass tells nginx to forward requests from clients to a backend server. It is a custom directive derived from an old nginx functionality that takes two arguments, the first is the file extension and the second is the uri towards what program is used to run the script. [(more info here)](https://www.digitalocean.com/community/tutorials/understanding-and-implementing-fastcgi-proxying-in-nginx) [(and here)](https://www.garshol.priv.no/download/text/http-tut.html)
+    - cgi_pass tells nginx to forward requests from clients to a backend server. It is a custom directive derived from an old nginx functionality that takes two arguments, the first is the file extension and the second is the uri towards what program is used to run the script. It can be set in two ways:
+    - two arguments (extension, executable), CGI will check if the requested CGI url matches the extension allowed and will execute that.
+    - one argument (executable), checks if the CGI url matches the executable name/path and executes.
+[(more info here)](https://www.digitalocean.com/community/tutorials/understanding-and-implementing-fastcgi-proxying-in-nginx) [(and here)](https://www.garshol.priv.no/download/text/http-tut.html)
  examples:
  ```
 cgi_pass .py /path/to/folder;
