@@ -1,3 +1,71 @@
+# HTTPMessage class
+- Super class inherited by `Request` and `Response` classes.
+
+### Member types
+| Type      |  Definition  |
+| --------- | ------------ |
+| FieldsMap | std::map<std::string, std::string, [case_insensitive_less](https://github.com/NHariman/foodserv/blob/main/src/utils/case_insensitive_less.hpp)> |
+
+
+### Public methods
+`HTTPMessage()`
+- Default constructor
+
+`HTTPMessage& operator=(HTTPMessage const& other)`
+- Assignment operator
+- Copies values of `other` HTTPMessage object into this one.
+
+`virtual std::string const& GetHTTPVersion() const`
+- **Returns**: parsed HTTP version as a string, e.g. "HTTP/1.1".
+
+`virtual std::string const& GetMessageBody() const`
+- **Returns**: payload body.
+
+`virtual std::string GetField(std::string field_name) const`
+- **Takes**: name of header field (**case-insensitive**).
+- **Returns**: header field value associated with that name.
+- OR returns macro `NO_VAL` if no such header field found. Macro is defined as "NO SUCH HEADER FIELD" in `http_message.hpp`.
+- Use: `string host_val = request.GetField("host")`
+
+`virtual FieldsMap const& GetFields() const`
+- **Returns**: const-reference to private map<std::string,std::string> attribute.
+- `FieldsMap` contains a map of header fields and their values.
+
+`virtual int GetStatusCode() const`
+- **Returns**: status code.
+
+`virtual size_t	GetContentLength() const`
+- **Returns**: length of the payload body.
+
+`virtual void SetHTTPVersion(std::string const& version)`
+- **Takes**: HTTP version as a string.
+
+`virtual void SetStatusCode(int code)`
+- **Takes**: status code as an int.
+
+`virtual void SetMessageBody(std::string const& message)`
+- **Takes**: payload body as a string.
+
+`virtual void SetHeaderField(std::string field_name, std::string field_val)`
+- Either inserts a new header field into the header fields map or appends `field_val` to the value of an existing field (separated by commas).
+- **Takes**: name and value of header field to be inserted.
+
+`virtual void SetContentLength(size_t content_length)`
+- **Takes**: new content length as a size_t.
+
+`virtual void RemoveField(std::string const& field_name)`
+- **Takes**: name of field to be removed from the header fields map.
+
+### Protected attributes
+```c++
+std::string http_version;
+int status_code; // error or special codes
+std::string message_body; // contents of payload
+typename FieldsMap header_fields;
+size_t content_length; // bytes of payload
+```
+
+
 # Request class
 - Takes request message and parses it into its components (request method, request target, HTTP version, header fields, message body). Keeps track of bytes read.
 - Inherits from HTTPMessage superclass.
@@ -16,10 +84,10 @@
 - **Returns**: const-reference to private TargetConfig variable.
 - `TargetConfig` object contains config values for the specific request target.
 
-`string const& GetMethod() const`
+`std::string const& GetMethod() const`
 - **Returns**: parsed request method.
 
-`string const& GetTargetString() const`
+`std::string const& GetTargetString() const`
 - **Returns**: parsed request target URI as a single string (after percent-decoding if applicable).
 - Calls on `URI::Get()`.
 
@@ -30,11 +98,14 @@
 `Request::Status GetRequestStatus() const`
 - **Returns**: current status of request (Bad, Complete, Incomplete, or Expect).
 
-`void SetMethod(string const& method)`
+`std::string GetQuery()`
+- **Returns**: any queries found in the request target URI (if method is GET) or request payload (if POST).
+
+`void SetMethod(std::string const& method)`
 - Sets private request `_method` variable to `method`.
 - **Takes**: method string.
 
-`void SetTarget(string const& target)`
+`void SetTarget(std::string const& target)`
 - Sets request target `URI` object to `target`.
 - **Takes**: host string.
 - Calls on `RequestTargetParser` through `URI::Operator=()`.
@@ -43,32 +114,17 @@
 - Sets private `_request_status` variable to `status`.
 - **Takes**: new status value.
 
-`void SetTargetHost(string const& host)`
+`void SetTargetHost(std::string const& host)`
 - Sets request target `URI` object member `_host` to `host`.
 - **Takes**: host string.
 - Calls on `URI::SetHost(string)` which parses input and checks if it's a valid host string.
-
-`void SetResolvedTargetPath(string const& target_path)`
-- Sets request target `URI` object member `_path` to `target_path`, which should be final path which server searches for file.
-- **Takes**: target path which has been resolved with config file directives.
-
-### Example usage
-```c
-// c-string constructor
-// initialize NginxConfig
-Request request(&config);
-request.Parse("GET /hello.txt HTTP/1.1\r\nHost: www.example.com\r\n\r\n");
-
-std::cout << request.GetTargetString() << std::endl; // outputs "/hello.txt"
-std::cout << request.GetField("host") << std::endl; // outputs "www.example.com"
-```
 
 
 # URI class
 - Use: parse URI string into its individual components (host, port, path, query).
 
 ### Public methods
-`URI(string const& uri_string)`
+`URI(std::string const& uri_string)`
 - String constructor
 - **Takes**: origin-form URI string and parses it.
 - Calls on internal `ParseInput` method which determines if the string is a host or path URI and calls the appropriate parser (`URIHostParser` or `RequestTargetParser`).
@@ -76,47 +132,47 @@ std::cout << request.GetField("host") << std::endl; // outputs "www.example.com"
 `URI(URI const& other)`
 - Copy constructor
 
-`URI& operator=(string const& uri_string)`
+`URI& operator=(std::string const& uri_string)`
 - Overloaded assignment operator; alternative to string constructor.
 - **Takes**: origin-form URI string, clears any currently-filled components, and parses the new string.
 - Calls on internal `ParseInput` method which determines if the string is a host or path URI and calls the appropriate parser (`URIHostParser` or `RequestTargetParser`).
 
-`string const& Get() const`
+`std::string const& Get() const`
 - Simplified getter for external users.
 - **Returns**: parsed URI as a single string with appropriate prefixes for host and queries, e.g. "www.example.com/contact.php?where=here"
 
-`string const& GetInputURI() const`
+`std::string const& GetInputURI() const`
 - **Returns**: original input URI string.
 
-`string const& GetParsedURI() const`
+`std::string const& GetParsedURI() const`
 - **Returns**: parsed URI as a single string with appropriate prefixes for host and queries.
 
-`string const& GetHost() const`
+`std::string const& GetHost() const`
 - **Returns**: parsed host, e.g. "localhost".
 
-`string const& GetPort() const`
+`std::string const& GetPort() const`
 - **Returns**: parsed port section of Host, e.g. "80".
 
-`string GetHostWithPort() const`
+`std::string GetHostWithPort() const`
 - **Returns**: parsed host + port, e.g. "localhost:80".
 
-`string const& GetPath() const`
+`std::string const& GetPath() const`
 - **Returns**: parsed path, e.g. "/contact.php".
 
-`string const& GetQuery() const`
+`std::string const& GetQuery() const`
 - **Returns**: parsed query, e.g. "where=here".
 
-`void SetHost(string const& host)`
+`void SetHost(std::string const& host)`
 - Parses host string and sets private `_host` attribute.
 - **Takes**: host URI string.
 - Calls on internal `ParseInput` method which determines if the string is a host or path URI and calls the appropriate parser (`URIHostParser` or `RequestTargetParser`).
 
-`void SetPath(string const& path)`
+`void SetPath(std::string const& path)`
 - Parses `path` string and sets private `_path` (and if applicable, _query) attribute.
 - **Takes**: path URI string.
 - Calls on internal `ParseInput` method which determines if the string is a host or path URI and calls the appropriate parser (`URIHostParser` or `RequestTargetParser`).
 
-`void SetQuery(string const& query)`
+`void SetQuery(std::string const& query)`
 - **Takes**: query URI string.
 - **Does not** parse/validate input string. Assumes string is correct and sets private `_query` attribute.
 
@@ -150,7 +206,7 @@ AStateParser(State starting_state, State ending_state)
 - State constructor
 - **Takes**: starting and ending state.
 
-`size_t ParseString(string const& input_string)`
+`size_t ParseString(std::string const& input_string)`
 - Template method defining the state parsing algorithm that parses a string byte-by-byte (by default, can be customized by overriding concrete methods).
 - **Takes**: string to parse.
 - **Returns**: bytes read.
