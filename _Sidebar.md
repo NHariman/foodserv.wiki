@@ -13,8 +13,10 @@
 - [Response Header Specifications](https://github.com/NHariman/foodserv/wiki/Response-Header-Specifications)
 
 **Documentation**
-- [Configuration Parsing methods](https://github.com/NHariman/foodserv/wiki/Configuration-Parsing-Documentation)
-- [Request Parsing methods](https://github.com/NHariman/foodserv/wiki/Request-Parsing-Documentation)
+- [Configuration classes](https://github.com/NHariman/foodserv/wiki/Configuration-Parsing-Documentation)
+- [Request classes](https://github.com/NHariman/foodserv/wiki/Request-Parsing-Documentation)
+- [Response classes](https://github.com/NHariman/foodserv/wiki/Response-Documentation)
+- [Connection class](https://github.com/NHariman/foodserv/wiki/Connection-Documentation)
 
 **Network Programming**
 - [Basics](https://github.com/NHariman/foodserv/wiki/Basics)
