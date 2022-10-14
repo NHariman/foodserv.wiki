@@ -73,7 +73,8 @@ It is designed to send data to the server via an HTTP client. The POST method re
 
 ### Usage
 POST is used to either create or add a resource on the server, typically speaking, it adds a new resource to the server while PUT replaces an existing resource. An example of the POST usage is a browser submitting HTML form data to the server, or submitting data using jQuery/AJAX requests. POST also alters/change the server state, unlike GET or HEAD.  
-**Note:** In our implementation, when POST is executed on an existing resource it overwrites the existing resource, like PUT.
+
+**Note:** In our implementation, when POST is executed on an existing resource it appends data to the existing resource.
 
 ### POST request examples
 When using the POST request, the user must provide `Content-Type` and the `Content-Length` HTTP header. These indicate the type and size of the data in the POST message and helps the server interpret and process the sent data correctly. Alternatively, you can omit the `Content-Length` header in exchange for the `Transfer-Encoding` header. 
