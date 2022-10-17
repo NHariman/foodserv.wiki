@@ -20,7 +20,7 @@
 
 **Network Programming**
 - [Basics](https://github.com/NHariman/foodserv/wiki/Basics)
-- [Setup](https://github.com/NHariman/foodserv/wiki/Setup)
+- [Kernel Events](https://github.com/NHariman/foodserv/wiki/kernel_event)
 - [CGI](https://github.com/NHariman/foodserv/wiki/CGI-(Common-Gateway-Interface))
 <!-- - [kqueue](https://github.com/NHariman/foodserv/wiki/kqueue) --> 
 
