@@ -22,7 +22,7 @@
 - [Basics](https://github.com/NHariman/foodserv/wiki/Basics)
 - [Kernel Events](https://github.com/NHariman/foodserv/wiki/kernel_event)
 - [CGI](https://github.com/NHariman/foodserv/wiki/CGI-(Common-Gateway-Interface))
-<!-- - [kqueue](https://github.com/NHariman/foodserv/wiki/kqueue) --> 
+- [Siege test](https://github.com/NHariman/foodserv/wiki/Siege)
 
 **HTTP Information**
 - [HTTP](https://github.com/NHariman/foodserv/wiki/HTTP)
