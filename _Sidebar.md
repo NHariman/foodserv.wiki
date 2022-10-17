@@ -17,6 +17,7 @@
 - [Request classes](https://github.com/NHariman/foodserv/wiki/Request-Parsing-Documentation)
 - [Response classes](https://github.com/NHariman/foodserv/wiki/Response-Documentation)
 - [Connection class](https://github.com/NHariman/foodserv/wiki/Connection-Documentation)
+- [CGI classes](https://github.com/NHariman/foodserv/wiki/CGI-documentation)
 
 **Network Programming**
 - [Basics](https://github.com/NHariman/foodserv/wiki/Basics)
