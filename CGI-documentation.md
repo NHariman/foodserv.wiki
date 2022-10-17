@@ -1,4 +1,4 @@
-#CGIHandler and CGI class
+# CGIHandler and CGI class
 
 CGIHandler class is used to prepare a request for CGI use. After the CGI executes the results are then saved in Response.
 
