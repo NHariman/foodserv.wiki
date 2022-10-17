@@ -14,14 +14,10 @@ The idea behind `kqueue`:
 
 ## Monitoring Socket Events Using `kqueue`
 
-<!-- Encapsulate the code that handle the reading from the socket.  -->
-<!--  -->
-
 1. **Creating our kqueue**:
 
 ```
-_sock_queue = kqueue();
-// if _sockqueue == -1 return exception
+_kqueue= kqueue();
 ```
 
 `_sock_queue` now holds a fildes, we can access our kernel queue by accessing this variable.
@@ -30,6 +26,8 @@ _sock_queue = kqueue();
 
 Next we want to register our interest in a specific event, 
 using the `kevent` system call. 
+
+We are interested in monitoring read events coming in on all the ports defined in the config file. For each port we create a listening socket, and for each listening socket we register a read event. This way we will be notified when a client sends a request to one of the listening sockets.
 
 ```
 int kevent(int kq, const struct kevent *changelist, int nchanges, struct kevent *eventlist, int nevents, const struct timespec *timeout);
@@ -66,8 +64,7 @@ The structure can be filled manual, or by the kevent system call. Remember that 
 - `udata`: opaque user-defined value passed through keren (set to null).
 
 
-
-## Initializing Kernel Event in Webserv
+## Initializing Kernel Event for Listening Sockets in Webserv
 
 ```C++
 int           _kq;
@@ -78,16 +75,24 @@ if ((_kq = kqueue()) == -1)
     throw KqueueException();
 
 // our kevent struct for listening
-EV_SET(&_sock_event, _listening_socket, EVFILT_READ, EV_ADD | EV_ENABLE, 0, 0, 0);
+EV_SET(&_sock_event, _listening_socket, EVFILT_READ, EV_ADD | EV_ENABLE, 0, 0, NULL);
 
 // here we register with our interest (reading)
 // described by _sock_event
-kevent(_kq, _soxk_event, 1, NULL, 0, NULL);
+kevent(_kq, _sock_event, 1, NULL, 0, NULL);
 ```
 
-# NOTES
-- set up a listening socket for all ports in the config file
-- this makes sense, because if a request comes in and it requests a different port, it will go to the default port in the nginx file.
-- you want to reacte listening events on all these sockets
+3. **Registering our newly addes clients:**
+
+After a read event has been triggered on one of the monitored sockets, we accept this client and add it into the kqueue so we can monitor it for read events.
+
+Once the request has been read and processed, we can register the write event to state the response is ready to be writing to the client.
+
+```
+EV_SET(&_sock_event, _listening_socket, EVFILT_WRITE, EV_ADD | EV_ENABLE, 0, 0, NULL);
+```
+
+After the reponse has been sent, we can close the connection and the events will be removed.
+
 
 <!-- https://rderik.com/blog/using-kernel-queues-kqueue-notifications-in-swift/ -->
