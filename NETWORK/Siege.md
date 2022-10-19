@@ -5,7 +5,7 @@ We can use this to test if our webserver can handle a big load of requests, test
 
 To run siege you need to install it, i.e. `brew install siege`.
 
-To create a teplate config file .siegerc in your home dir run `siege .config`.
+To create a teplate config file .siegerc in your home dir run `siege.config`.
 
 Run the siege test for 10 minutes on localhost: `siege -b -t -v 10m localhost`
 
