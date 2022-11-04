@@ -30,5 +30,5 @@ Executes the CGI, this behaviour is dependent on the Request method. If it's a G
 
 The read pipe is used in both GET and POST to retrieve the CGI output.
 
-Headers are extremely important when setting up the CGI as they use these environment variables the most important ones are content_type and query_string as those provide the info necessary to process the query correctly.
+Headers are extremely important when setting up the CGI as they use these environment variables the most important ones are content_type and query_string as those provide the info necessary to process the query correctly. In the event of a GET request, the PORT environment variable MUST be set, even if empty.
 
